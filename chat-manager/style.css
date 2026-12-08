@@ -297,6 +297,11 @@ input[type="checkbox"]:disabled { cursor: not-allowed; }
 .result[data-tone="ok"] { background: var(--accent-soft); }
 .result[data-tone="warn"] { background: var(--warn-soft); }
 .result-actions { display: flex; gap: 6px; align-items: center; flex: none; }
+/* Log menu inside the result: undo the generic ".result details/summary" styles and keep the
+   panel anchored to its button, also in narrow windows (see the 720px rule for menus). */
+.result .menu { margin-top: 0; position: relative; }
+.result .menu > summary { color: var(--text); }
+.result .menu-panel { left: auto; right: 0; width: 260px; }
 .sidebar-note { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
 .sidebar-note .ic { flex: none; color: var(--muted); }
 .sidebar-note p { margin: 0; flex: 1; min-width: 0; }
@@ -398,6 +403,12 @@ dialog.welcome {
   .controls-end { flex: 1 1 100%; justify-content: flex-end; flex-wrap: wrap; position: relative; }
   .menu { position: static; }
   .menu-panel { left: 0; right: 0; width: auto; }
+  /* Result buttons (undo, retry, log) wrap onto their own full-width row; the log menu
+     then opens across that row like the other menus. */
+  .result-head { flex-wrap: wrap; }
+  .result-actions { flex: 1 1 100%; flex-wrap: wrap; position: relative; }
+  .result .menu { position: static; }
+  .result .menu-panel { left: 0; right: 0; width: auto; }
 }
 @media (max-width: 860px) {
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }

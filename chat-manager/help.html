@@ -20,7 +20,7 @@
   <!-- ============================== DEUTSCH ============================== -->
   <article id="de" lang="de" class="doc-section">
     <h1>Handbuch</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · Version 2.6 · unabhängiges Projekt, kein Produkt von OpenAI</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · Version 2.7 · unabhängiges Projekt, kein Produkt von OpenAI</p>
 
     <nav class="toc" aria-label="Inhalt">
       <ol>
@@ -111,6 +111,7 @@
       <li><strong>Nach aktueller Anfrage stoppen</strong> hält die Aktion vor dem nächsten Chat an. Bereits bearbeitete Chats bleiben bearbeitet.</li>
       <li>Bei vorübergehenden Fehlern (zu viele Anfragen, Serverfehler, Zeitüberschreitung) versucht die Erweiterung jeden Chat bis zu dreimal, mit wachsender Wartezeit. Lehnt ChatGPT danach immer noch ab (HTTP 429), <strong>stoppt die Aktion</strong>, statt weitere Chats anzufragen.</li>
       <li>Am Ende siehst du, wie viele Chats erfolgreich waren und welche fehlgeschlagen sind. <strong>Fehlgeschlagene erneut versuchen</strong> (nach einem Stopp wegen HTTP 429: <strong>Erneut versuchen</strong>) wiederholt nur die nicht erledigten Chats, erfolgreiche nie.</li>
+      <li><strong>Protokoll</strong> speichert das Ergebnis der letzten Aktion als JSON oder CSV: für jeden Chat ID, Titel, ob es geklappt hat (bei Fehlern Fehlercode und HTTP-Status) und beim Verschieben das Projekt vorher und das Zielprojekt, jeweils mit ID und Name. So kannst du große Aufräumaktionen später nachprüfen. Das Protokoll gilt für genau einen Durchlauf; nach „Fehlgeschlagene erneut versuchen“ gibt es ein eigenes. Es liegt nur im Arbeitsspeicher, bis du eine neue Aktion startest oder den Manager schließt, und wird nur auf deinen Klick als Datei gespeichert.</li>
       <li><strong>Rückgängig machen</strong> erscheint nach Archivieren, Wiederherstellen und Verschieben im Ergebnis. Es kehrt die Aktion für genau die Chats um, bei denen sie geklappt hat – auch wenn sie in der aktuellen Ansicht nicht mehr zu sehen sind. Verschobene Chats kommen jeweils in ihr vorheriges Projekt zurück. Chats, die du inzwischen selbst geändert hast, werden übersprungen. Löschen lässt sich nicht rückgängig machen. Das Angebot gilt, bis du das Ergebnis schließt oder eine neue Aktion startest.</li>
       <li>Schließt du den Manager während einer Aktion, fragt der Browser vorher nach. Wurde die Aktion trotzdem unterbrochen, zum Beispiel durch einen Absturz: Manager öffnen, Liste neu laden, die übrigen Chats auswählen und die Aktion erneut starten. Bereits bearbeitete Chats sind dann nicht mehr in der Ansicht.</li>
       <li><strong>Seitenleiste von ChatGPT:</strong> ChatGPT bemerkt Änderungen nicht, die außerhalb des Tabs gemacht werden. Gelöschte Chats stehen deshalb mit ihrem Titel weiter in der Seitenleiste, bis der ChatGPT-Tab neu geladen wird. Ein Klick darauf zeigt keinen Inhalt mehr, weil der Chat schon gelöscht ist. Nach jeder Aktion bietet das Ergebnisfeld dafür <strong>ChatGPT-Tab aktualisieren</strong> an. Der Button lädt alle offenen ChatGPT-Tabs neu; nicht abgeschickte Eingaben dort gehen dabei verloren. Automatisch lädt die Erweiterung nichts neu.</li>
@@ -130,7 +131,7 @@
     </figure>
     <p>Exportiert werden die ausgewählten Chats, ohne Auswahl alle gerade gefilterten. Die Datei wird lokal erzeugt und heruntergeladen.</p>
     <ul>
-      <li><strong>JSON:</strong> ID, Titel, Zeitpunkt der letzten Änderung, archiviert, Favorit, Projekt (ja/nein) und Link zum Chat.</li>
+      <li><strong>JSON:</strong> ID, Titel, Zeitpunkt der letzten Änderung, archiviert, Favorit, Projekt (ja/nein), Projekt-ID und Projektname sowie Link zum Chat. Fehlt der Projektname (Projektliste nicht geladen), bleibt das Feld leer; die ID ist trotzdem enthalten.</li>
       <li><strong>CSV:</strong> dieselben Spalten als Tabelle, z. B. für Excel.</li>
     </ul>
     <p>Der Export enthält <strong>keine Chat-Inhalte</strong>, die Erweiterung ruft sie gar nicht ab. Für eine vollständige Sicherung nutze den Datenexport in den ChatGPT-Einstellungen.</p>
@@ -196,6 +197,11 @@
 
     <h2 id="de-news">12. Neuigkeiten</h2>
     <p>Was sich in den letzten Versionen für dich geändert hat. Chrome installiert Updates automatisch; nach einem größeren Update steht unten im Manager neben der Versionsnummer einmal „neu“.</p>
+    <h3 id="de-news-2-7">Version 2.7</h3>
+    <ul>
+      <li>Nach einer Massenaktion kannst du ein <strong>Protokoll</strong> als JSON oder CSV speichern: welcher Chat geklappt hat, welcher nicht und warum, beim Verschieben mit Projekt vorher und Zielprojekt.</li>
+      <li>Der <strong>Export</strong> enthält jetzt auch Projekt-ID und Projektname. Mit einem Export vor und einem nach dem Verschieben siehst du, wo jeder Chat gelandet ist.</li>
+    </ul>
     <h3 id="de-news-2-6">Version 2.6</h3>
     <ul>
       <li>Der Manager spricht jetzt auch <strong>Spanisch, Französisch und Portugiesisch (Brasilien)</strong>. Er richtet sich nach der Sprache deines Browsers; in den Einstellungen kannst du sie selbst wählen. Dieses Handbuch gibt es weiterhin auf Deutsch und Englisch.</li>
@@ -236,7 +242,7 @@
   <!-- ============================== ENGLISH ============================== -->
   <article id="en" lang="en" class="doc-section">
     <h1>Handbook</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · version 2.6 · independent project, not an OpenAI product</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · version 2.7 · independent project, not an OpenAI product</p>
 
     <nav class="toc" aria-label="Contents">
       <ol>
@@ -327,6 +333,7 @@
       <li><strong>Stop after current request</strong> halts the action before the next chat. Chats already processed stay processed.</li>
       <li>On temporary errors (too many requests, server errors, timeouts) each chat is tried up to three times with growing waits. If ChatGPT still refuses (HTTP 429), <strong>the action stops</strong> instead of requesting further chats.</li>
       <li>At the end you see how many chats succeeded and which failed. <strong>Retry failed</strong> (after a stop because of HTTP 429: <strong>Retry</strong>) only repeats chats that were not done, never successful ones.</li>
+      <li><strong>Log</strong> saves the result of the last action as JSON or CSV: for each chat its ID, title, whether it worked (with error code and HTTP status if not) and, when moving, the previous and the target project, each with ID and name. This lets you check large clean-ups later. A log covers exactly one run; “Retry failed” gets its own. It stays in memory only until you start a new action or close the manager, and is saved as a file only when you click.</li>
       <li><strong>Undo</strong> appears in the result after archiving, restoring and moving. It reverses the action for exactly the chats where it succeeded – even if they are no longer shown in the current view. Moved chats each go back to their previous project. Chats you have changed yourself in the meantime are skipped. Deleting cannot be undone. Undo is available until you close the result or start a new action.</li>
       <li>If you close the manager during an action, the browser asks first. If the action was interrupted anyway, for example by a crash: open the manager, reload the list, select the remaining chats and start the action again. Chats that were already processed are no longer in the view.</li>
       <li><strong>ChatGPT’s sidebar:</strong> ChatGPT does not notice changes made outside its tab. Deleted chats therefore keep their titles in the sidebar until the ChatGPT tab is reloaded. Clicking one shows no content, because the chat is already deleted. After every action the result offers <strong>Refresh ChatGPT tab</strong> for this. The button reloads all open ChatGPT tabs; anything typed there but not yet sent is lost. The extension never reloads anything automatically.</li>
@@ -346,7 +353,7 @@
     </figure>
     <p>The export contains the selected chats, or all currently filtered chats if nothing is selected. The file is created locally and downloaded.</p>
     <ul>
-      <li><strong>JSON:</strong> ID, title, last-updated time, archived, favorite, project (yes/no) and a link to the chat.</li>
+      <li><strong>JSON:</strong> ID, title, last-updated time, archived, favorite, project (yes/no), project ID and project name, and a link to the chat. If the project name is unavailable (project list not loaded), the field stays empty; the ID is still included.</li>
       <li><strong>CSV:</strong> the same columns as a table, e.g. for Excel.</li>
     </ul>
     <p>The export contains <strong>no chat contents</strong>; the extension does not fetch them. For a complete backup, use the data export in ChatGPT’s settings.</p>
@@ -412,6 +419,11 @@
 
     <h2 id="en-news">12. What’s new</h2>
     <p>What changed for you in recent versions. Chrome installs updates automatically; after a larger update, the manager shows “new” next to the version number at the bottom once.</p>
+    <h3 id="en-news-2-7">Version 2.7</h3>
+    <ul>
+      <li>After a bulk action you can save a <strong>log</strong> as JSON or CSV: which chats worked, which did not and why, and for moves the previous and the target project.</li>
+      <li>The <strong>export</strong> now includes the project ID and project name. Export before and after moving chats to see where each one ended up.</li>
+    </ul>
     <h3 id="en-news-2-6">Version 2.6</h3>
     <ul>
       <li>The manager now also speaks <strong>Spanish, French and Portuguese (Brazil)</strong>. It follows your browser language; you can pick one yourself in the settings. This handbook stays available in German and English.</li>
