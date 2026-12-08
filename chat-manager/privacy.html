@@ -19,7 +19,7 @@
 
   <article id="de" lang="de" class="doc-section">
     <h1>Datenschutzerklärung</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · Stand: <time datetime="2026-11-23">23.11.2026</time> · gilt für Version 2.x</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · Stand: <time datetime="2026-12-08">08.12.2026</time> · gilt für Version 2.x</p>
 
     <h2>1. Verantwortlicher und Kontakt</h2>
     <p>Verantwortlich: <strong>Dennis Werner</strong> (Publisher „DenDev“)<br>
@@ -45,7 +45,8 @@
           <tr><td><strong>Einstellungen</strong>: Sprache, Darstellung (hell/dunkel), Löschschutz, Archivierschutz, Merker, ob die Einführung schon angezeigt wurde, Zähler erfolgreich abgeschlossener Massenaktionen und Merker, ob der einmalige Bewertungshinweis schon angezeigt wurde, zuletzt gesehene Version (für den Hinweis „neu“ an der Versionsnummer), Pause zwischen Anfragen, Sortierung</td><td>Bedienung</td><td><code>chrome.storage.local</code></td><td>bis zur Deinstallation der Erweiterung</td></tr>
           <tr><td><strong>Gespeicherte Filter</strong>: Name, Suchbegriff, Zeitraum, Projektfilter (bei einem einzelnen Projekt dessen ID, nicht der Name), Titelfilter, Sortierung</td><td>gespeicherte Filter mit einem Klick wieder anwenden</td><td><code>chrome.storage.local</code></td><td>bis du sie im Menü „Meine Filter“ löschst oder die Erweiterung deinstallierst</td></tr>
           <tr><td><strong>Diagnose</strong> (nur auf Wunsch): Version der Erweiterung, Browser mit Hauptversion, Betriebssystem, Sprache, Verbindungsstatus, Anzahl geladener Chats und Favoriten, Einstellungen, Codes der letzten Fehler. <strong>Keine</strong> Chat-Titel, Chat-Inhalte, Chat-IDs, Projektnamen oder Zugangsdaten</td><td>Fehlersuche, wenn du sie selbst an den Herausgeber schickst</td><td>Arbeitsspeicher der Manager-Seite; in die Zwischenablage nur, wenn du auf „Kopieren“ klickst</td><td>bis der Manager-Tab geschlossen oder neu geladen wird; was du verschickst, entscheidest du</td></tr>
-          <tr><td><strong>Exportdateien</strong> (JSON/CSV: ID, Titel, Änderungszeitpunkt, Archiv-Status, Favorit, Projekt (ja/nein), Link)</td><td>Sicherung durch dich</td><td>wird lokal erzeugt und nur auf deinen Klick heruntergeladen</td><td>liegt danach in deiner Verantwortung</td></tr>
+          <tr><td><strong>Exportdateien</strong> (JSON/CSV: ID, Titel, Änderungszeitpunkt, Archiv-Status, Favorit, Projekt (ja/nein), Projekt-ID und -Name, Link)</td><td>Sicherung durch dich</td><td>wird lokal erzeugt und nur auf deinen Klick heruntergeladen</td><td>liegt danach in deiner Verantwortung</td></tr>
+          <tr><td><strong>Protokoll einer Massenaktion</strong> (nur auf Wunsch, JSON/CSV: je Chat ID, Titel, Aktion, Ergebnis, Fehlercode und HTTP-Status, Änderungszeitpunkt, Projekt vorher und Zielprojekt mit ID und Name, Link; Zeitpunkt von Start und Ende)</td><td>Nachprüfen einer Massenaktion</td><td>Arbeitsspeicher der Manager-Seite; als Datei nur auf deinen Klick</td><td>im Arbeitsspeicher bis zur nächsten Aktion oder bis der Manager-Tab geschlossen wird; die Datei liegt danach in deiner Verantwortung</td></tr>
         </tbody>
       </table>
     </div>
@@ -76,7 +77,7 @@
 
   <article id="en" lang="en" class="doc-section">
     <h1>Privacy Policy</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · Last updated: <time datetime="2026-11-23">2026-11-23</time> · applies to version 2.x</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · Last updated: <time datetime="2026-12-08">2026-12-08</time> · applies to version 2.x</p>
 
     <h2>1. Responsible person and contact</h2>
     <p>Responsible: <strong>Dennis Werner</strong> (publisher "DenDev")<br>
@@ -102,7 +103,8 @@
           <tr><td><strong>Settings</strong>: language, appearance (light/dark), delete protection, archive protection, whether the introduction was already shown, a count of fully successful bulk actions and whether the one-time rating note was already shown, the last version whose news you saw (for the “new” badge next to the version number), request delay, sort</td><td>operation</td><td><code>chrome.storage.local</code></td><td>until the extension is uninstalled</td></tr>
           <tr><td><strong>Saved filters</strong>: name, search text, period, project filter (for a single project its ID, not its name), title filter, sort</td><td>re-apply a saved filter with one click</td><td><code>chrome.storage.local</code></td><td>until you delete them in the "My filters" menu or uninstall</td></tr>
           <tr><td><strong>Diagnostics</strong> (only on request): extension version, browser and major version, operating system, language, connection state, number of loaded chats and favorites, settings, codes of recent errors. <strong>No</strong> chat titles, chat contents, chat IDs, project names or credentials</td><td>troubleshooting, if you send it to the publisher yourself</td><td>memory of the manager page; copied to the clipboard only when you click "Copy"</td><td>until the manager tab is closed or reloaded; whether you send it is up to you</td></tr>
-          <tr><td><strong>Export files</strong> (JSON/CSV: ID, title, updated time, archive state, favorite, project (yes/no), link)</td><td>your own backup</td><td>generated locally, downloaded only on your click</td><td>your responsibility afterwards</td></tr>
+          <tr><td><strong>Export files</strong> (JSON/CSV: ID, title, updated time, archive state, favorite, project (yes/no), project ID and name, link)</td><td>your own backup</td><td>generated locally, downloaded only on your click</td><td>your responsibility afterwards</td></tr>
+          <tr><td><strong>Bulk action log</strong> (on request only, JSON/CSV: per chat ID, title, action, result, error code and HTTP status, updated time, previous and target project with ID and name, link; start and end time)</td><td>checking a bulk action afterwards</td><td>memory of the manager page; as a file only on your click</td><td>in memory until the next action or until the manager tab is closed; the file is your responsibility afterwards</td></tr>
         </tbody>
       </table>
     </div>
