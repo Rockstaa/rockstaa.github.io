@@ -109,6 +109,7 @@ body {
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hidden { display: none !important; }
+.invisible { visibility: hidden; }
 .muted { color: var(--muted); }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .skip-link { position: absolute; left: 16px; top: -60px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; z-index: 10; font-weight: 700; }
@@ -191,7 +192,12 @@ h1 { margin: 0; font-size: 22px; letter-spacing: -.3px; line-height: 1.2; }
 .tab .count { font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; background: var(--accent-soft); padding: 1px 7px; border-radius: 999px; }
 
 /* Controls */
-.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
+/* Filter bar: search and buttons on top, the five filters in a fixed grid below, so nothing
+   jumps between rows when a filter changes. A custom date range gets its own row. */
+.controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.controls-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filter-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.filter-grid select { width: 100%; min-width: 0; text-overflow: ellipsis; }
 .search-wrap { position: relative; flex: 1 1 280px; min-width: 0; }
 .search-wrap > .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
 .kbd-hint { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font: 600 11px/1 ui-monospace, monospace; color: var(--faint); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; pointer-events: none; }
@@ -208,7 +214,8 @@ select { cursor: pointer; padding-right: 30px; }
 input[type="date"]::-webkit-calendar-picker-indicator { filter: var(--date-icon); cursor: pointer; }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field-label { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: .2px; padding-left: 2px; }
-.custom-range { display: flex; gap: 8px; animation: fade .18s var(--ease); }
+.custom-range { display: flex; gap: 10px; animation: fade .18s var(--ease); }
+.custom-range .field { flex: 0 1 220px; }
 .controls-end { display: flex; gap: 8px; margin-left: auto; align-items: center; }
 
 /* Menu */
@@ -350,6 +357,15 @@ label.inline { display: inline-flex; align-items: center; gap: 9px; cursor: poin
 #moveWrap { margin: 4px 0 12px; }
 #moveWrap .field, #moveTarget { width: 100%; }
 #diagDialog { width: min(600px, calc(100vw - 32px)); }
+dialog p.small { font-size: 12.5px; }
+.restore-options { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 12px; }
+.restore-options label.inline { align-items: flex-start; }
+.restore-options input { margin-top: 3px; }
+label.inline input:disabled, label.inline input:disabled + span { cursor: default; color: var(--faint); }
+.keys-list { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 8px 0 14px; align-items: baseline; }
+.keys-list dt { white-space: nowrap; color: var(--muted); font-size: 12px; }
+.keys-list dd { margin: 0; font-size: 13.5px; }
+.keys-list kbd { font: 600 12px/1 ui-monospace, monospace; padding: 2px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); color: var(--text); }
 #diagText {
   width: 100%; resize: vertical; min-height: 180px; padding: 10px 12px; border-radius: var(--radius-sm);
   border: 1px solid var(--line); background: var(--surface); color: var(--text);
@@ -412,14 +428,16 @@ dialog.welcome {
 }
 @media (max-width: 860px) {
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .controls-end { margin-left: 0; }
 }
 @media (max-width: 600px) {
   .app { width: calc(100% - 24px); margin-top: 16px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat.accent { grid-column: span 2; }
-  .controls > .field, .custom-range, .controls-end { flex: 1 1 100%; }
-  .custom-range .field { flex: 1; }
+  .controls-end { flex: 1 1 100%; }
+  .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .custom-range .field { flex: 1 1 0; }
   .controls-end { flex-wrap: wrap; }
   .actions { margin-left: 0; width: 100%; }
   .actions .btn { flex: 1; }
@@ -428,7 +446,10 @@ dialog.welcome {
 }
 
 /* Footer links */
-.disclaimer a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.disclaimer a, .link-btn { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.link-btn:hover { color: var(--text); }
+.link-btn:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
 .disclaimer a:hover { color: var(--accent); }
 .setting-help a { color: var(--accent); }
 

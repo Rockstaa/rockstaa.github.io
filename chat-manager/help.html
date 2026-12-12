@@ -10,7 +10,7 @@
 </head>
 <body>
 <main class="app doc handbook">
-  <!-- Handbook for version 2.2. Images: npm run handbook-images (real UI with demo data). -->
+  <!-- Handbook for version 2.8. Images: npm run handbook-images (real UI with demo data). -->
   <nav class="doc-lang" aria-label="Sprache / Language">
     <a href="./" class="doc-home">Chat Manager for ChatGPT</a>
     <a href="#de" lang="de" data-lang="de">Deutsch</a>
@@ -20,7 +20,7 @@
   <!-- ============================== DEUTSCH ============================== -->
   <article id="de" lang="de" class="doc-section">
     <h1>Handbuch</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · Version 2.7 · unabhängiges Projekt, kein Produkt von OpenAI</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · Version 2.8 · unabhängiges Projekt, kein Produkt von OpenAI</p>
 
     <nav class="toc" aria-label="Inhalt">
       <ol>
@@ -65,31 +65,42 @@
 
     <h2 id="de-filter">3. Suchen, filtern, sortieren</h2>
     <figure>
-      <img src="help/img/de/filters.webp" width="1112" height="341" loading="lazy" alt="Filterleiste mit Zeitraum „Älter als 90 Tage“ und Titel „Nur unbenannte“; darunter zwei Chats „New chat“.">
+      <img src="help/img/de/filters.webp" width="1112" height="344" loading="lazy" alt="Filterleiste mit Zeitraum „Älter als 90 Tage“, Datum „Zuletzt aktualisiert“ und Titel „Nur unbenannte“; darunter zwei Chats „New chat“.">
     </figure>
     <ul>
       <li><strong>Suche</strong> durchsucht die Chat-Titel, nicht die Inhalte. Die Taste <kbd>/</kbd> springt ins Suchfeld.</li>
-      <li><strong>Zuletzt aktualisiert:</strong> letzte 7, 30 oder 90 Tage, älter als 30, 90 oder 365 Tage oder ein eigener Zeitraum. Chats ohne Datum fallen bei jedem Zeitfilter heraus, damit sie nicht versehentlich in einer Massenaktion landen.</li>
+      <li><strong>Zeitraum:</strong> letzte 7, 30 oder 90 Tage, älter als 30, 90 oder 365 Tage oder ein eigener Zeitraum. Daneben legst du unter <strong>Datum</strong> fest (gesperrt, solange „Beliebig“ gewählt ist), ob er sich auf die <strong>letzte Aktualisierung</strong> (Standard) oder auf das <strong>Erstelldatum</strong> bezieht. So findest du auch alte Chats, in denen du zuletzt noch geschrieben hast. Chats ohne das jeweilige Datum fallen bei jedem Zeitfilter heraus, damit sie nicht versehentlich in einer Massenaktion landen.</li>
       <li><strong>Projekte:</strong> alle Chats, ohne Projekt-Chats, nur Projekt-Chats oder ein einzelnes ChatGPT-Projekt.</li>
       <li><strong>Titel:</strong> „Nur unbenannte“ zeigt Chats ohne Titel oder mit ChatGPTs Standardtitel „New chat“ (so heißen neue Chats auch bei deutscher Oberfläche). Das sind oft Wegwerf-Chats. „Ohne unbenannte“ blendet sie aus.</li>
-      <li><strong>Sortierung:</strong> zuletzt aktualisiert, älteste zuerst, Titel A–Z oder Z–A. Die Wahl wird gespeichert.</li>
+      <li><strong>Doppelte Titel</strong> (unter Titel) zeigt nur Chats, deren Titel mindestens zweimal vorkommt. Groß- und Kleinschreibung und Leerzeichen zählen nicht. Chats mit gleichem Titel stehen direkt untereinander und tragen ein Abzeichen wie „2× gleicher Titel“. Gezählt wird innerhalb der übrigen Filter: Mit „Älter als 90 Tage“ siehst du also doppelte Titel unter den alten Chats. Unbenannte Chats zählen nicht als doppelt, dafür gibt es „Nur unbenannte“. Gleicher Titel heißt nicht gleicher Inhalt: Öffne die Chats im Zweifel, bevor du einen löschst.</li>
+      <li><strong>Sortierung:</strong> zuletzt aktualisiert, älteste zuerst, nach Erstelldatum (neueste oder älteste zuerst), Titel A–Z oder Z–A. Die Wahl wird gespeichert. Beim Sortieren oder Filtern nach Erstelldatum zeigt die Liste das Erstelldatum an.</li>
     </ul>
     <p>Alle Filter lassen sich kombinieren. „Filter zurücksetzen“ hebt alle auf einmal auf.</p>
     <h3>Meine Filter</h3>
     <figure>
-      <img src="help/img/de/presets.webp" width="1112" height="335" loading="lazy" alt="Geöffnetes Menü „Meine Filter“ mit dem gespeicherten Filter „Alt und unbenannt“ und einem Feld zum Speichern.">
+      <img src="help/img/de/presets.webp" width="1112" height="263" loading="lazy" alt="Geöffnetes Menü „Meine Filter“ mit dem gespeicherten Filter „Alt und unbenannt“ und einem Feld zum Speichern.">
     </figure>
-    <p>Unter <strong>Meine Filter</strong> speicherst du die aktuelle Kombination aus Suche, Zeitraum, Projekt, Titel und Sortierung unter einem Namen (bis zu 20). Ein Klick auf den Namen stellt sie wieder her; ein gleicher Name überschreibt den alten Eintrag, das × löscht ihn. <strong>Beim Anwenden wird nie etwas ausgewählt</strong>, ein gespeicherter Filter kann also keine Aktion auslösen.</p>
+    <p>Unter <strong>Meine Filter</strong> speicherst du die aktuelle Kombination aus Suche, Zeitraum (mit Datumsart), Projekt, Titel und Sortierung unter einem Namen (bis zu 20). Ein Klick auf den Namen stellt sie wieder her; ein gleicher Name überschreibt den alten Eintrag, das × löscht ihn. <strong>Beim Anwenden wird nie etwas ausgewählt</strong>, ein gespeicherter Filter kann also keine Aktion auslösen.</p>
 
     <h2 id="de-select">4. Auswählen</h2>
     <figure>
-      <img src="help/img/de/selection.webp" width="1094" height="425" loading="lazy" alt="Fünf ausgewählte Chats, darüber die Aktionsleiste mit Favorisieren, Archivieren, Verschieben und Löschen.">
+      <img src="help/img/de/selection.webp" width="1094" height="421" loading="lazy" alt="Fünf ausgewählte Chats, darüber die Aktionsleiste mit Favorisieren, Archivieren, Verschieben und Löschen.">
     </figure>
     <ul>
       <li>Setze Häkchen bei einzelnen Chats oder wähle mit <strong>Alle auswählen</strong> alle gerade sichtbaren Chats aus.</li>
       <li><strong>Umschalt+Klick</strong> auf ein zweites Häkchen wählt alle Chats dazwischen aus. Entfernst du das Häkchen mit Umschalt+Klick, wird der ganze Bereich abgewählt.</li>
       <li>Ausgewählt sein können nur <strong>sichtbare</strong> Chats: Blendet ein Filter einen ausgewählten Chat aus, wird er abgewählt. Beim Wechsel zwischen Aktiv, Archiv und Favoriten wird die Auswahl geleert.</li>
     </ul>
+    <h3 id="de-keys">Tastaturkürzel</h3>
+    <p>Die Liste lässt sich ohne Maus bearbeiten. Die Taste <kbd>?</kbd> zeigt alle Kürzel, ebenso der Link „Tastaturkürzel“ ganz unten im Manager und Einstellungen → Tastaturkürzel.</p>
+    <ul>
+      <li><kbd>/</kbd> Suche · <kbd>↓</kbd>/<kbd>J</kbd> und <kbd>↑</kbd>/<kbd>K</kbd> nächster und vorheriger Chat · <kbd>Leertaste</kbd> Häkchen setzen</li>
+      <li><kbd>Strg</kbd>+<kbd>A</kbd> (Mac: <kbd>⌘</kbd>+<kbd>A</kbd>) alle angezeigten Chats auswählen · <kbd>Esc</kbd> Auswahl aufheben</li>
+      <li><kbd>F</kbd> Favorit an/aus für den Chat mit Fokus, sonst für die Auswahl</li>
+      <li><kbd>E</kbd> archivieren (im Archiv: wiederherstellen) · <kbd>M</kbd> verschieben · <kbd>Entf</kbd> löschen</li>
+      <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Aktiv, Archiv, Favoriten</li>
+    </ul>
+    <p>Archivieren, Verschieben und Löschen öffnen per Taste <strong>denselben Bestätigungsdialog</strong> wie mit der Maus; beim Löschen musst du weiterhin das Bestätigungswort eintippen. Während du in einem Feld tippst oder ein Dialog offen ist, wirken die Kürzel nicht.</p>
 
     <h2 id="de-actions">5. Massenaktionen</h2>
     <ul>
@@ -127,14 +138,14 @@
 
     <h2 id="de-export">7. Export</h2>
     <figure class="narrow">
-      <img src="help/img/de/export.webp" width="302" height="271" loading="lazy" alt="Export-Menü mit „Metadaten als JSON“ und „Titelliste als CSV“.">
+      <img src="help/img/de/export.webp" width="302" height="270" loading="lazy" alt="Export-Menü mit „Metadaten als JSON“ und „Titelliste als CSV“.">
     </figure>
     <p>Exportiert werden die ausgewählten Chats, ohne Auswahl alle gerade gefilterten. Die Datei wird lokal erzeugt und heruntergeladen.</p>
     <ul>
-      <li><strong>JSON:</strong> ID, Titel, Zeitpunkt der letzten Änderung, archiviert, Favorit, Projekt (ja/nein), Projekt-ID und Projektname sowie Link zum Chat. Fehlt der Projektname (Projektliste nicht geladen), bleibt das Feld leer; die ID ist trotzdem enthalten.</li>
+      <li><strong>JSON:</strong> ID, Titel, Erstellzeitpunkt, Zeitpunkt der letzten Änderung, archiviert, Favorit, Projekt (ja/nein), Projekt-ID und Projektname sowie Link zum Chat. Fehlt der Projektname (Projektliste nicht geladen), bleibt das Feld leer; die ID ist trotzdem enthalten.</li>
       <li><strong>CSV:</strong> dieselben Spalten als Tabelle, z. B. für Excel.</li>
     </ul>
-    <p>Der Export enthält <strong>keine Chat-Inhalte</strong>, die Erweiterung ruft sie gar nicht ab. Für eine vollständige Sicherung nutze den Datenexport in den ChatGPT-Einstellungen.</p>
+    <p>Der Export enthält <strong>keine Chat-Inhalte</strong>, die Erweiterung ruft sie gar nicht ab. Für eine vollständige Sicherung deiner Chats nutze den Datenexport in den ChatGPT-Einstellungen. (Die Sicherung in den Einstellungen dieser Erweiterung sichert nur Favoriten, Filter und Einstellungen.)</p>
 
     <h2 id="de-settings">8. Einstellungen</h2>
     <figure class="narrow">
@@ -146,6 +157,8 @@
       <li><strong>Löschschutz</strong> und <strong>Archivierschutz</strong> für Favoriten (siehe oben).</li>
       <li><strong>Pause zwischen Anfragen:</strong> 0,3 bis 2 Sekunden. Eine längere Pause hilft, wenn ChatGPT „zu viele Anfragen“ meldet.</li>
       <li><strong>Lokale Daten:</strong> alle Favoriten auf einmal entfernen.</li>
+      <li id="de-backup"><strong>Sicherung:</strong> „Lokale Daten sichern“ speichert deine Favoriten (nur Chat-IDs), gespeicherten Filter und Einstellungen als JSON-Datei, zum Beispiel vor einer Neuinstallation oder für einen zweiten Rechner. „Sicherung wiederherstellen …“ liest so eine Datei ein und zeigt vorher, was übernommen wird. <strong>Wiederherstellen fügt nur hinzu</strong>: Vorhandene Favoriten und Filter bleiben, Filter mit gleichem Namen werden aktualisiert. Einstellungen werden nur übernommen, wenn du das Häkchen setzt, und ersetzen dann die aktuellen. Die Datei enthält keine Chat-Titel oder -Inhalte. Ein Chat-Export lässt sich nicht als Sicherung einlesen.</li>
+      <li><strong>Tastaturkürzel:</strong> Übersicht aller Kürzel (siehe <a href="#de-keys">Tastaturkürzel</a>).</li>
       <li><strong>Einführung</strong> erneut anzeigen und <strong>Diagnose</strong> (siehe <a href="#de-errors">Meldungen und Lösungen</a>).</li>
     </ul>
 
@@ -197,6 +210,13 @@
 
     <h2 id="de-news">12. Neuigkeiten</h2>
     <p>Was sich in den letzten Versionen für dich geändert hat. Chrome installiert Updates automatisch; nach einem größeren Update steht unten im Manager neben der Versionsnummer einmal „neu“.</p>
+    <h3 id="de-news-2-8">Version 2.8</h3>
+    <ul>
+      <li><strong>Doppelte Titel</strong> finden: neuer Titelfilter, gleiche Titel stehen untereinander.</li>
+      <li><strong>Erstelldatum:</strong> Zeitfilter wahlweise nach Erstelldatum, zwei neue Sortierungen, Erstellzeitpunkt im Export.</li>
+      <li><strong>Sicherung:</strong> Favoriten, gespeicherte Filter und Einstellungen als Datei sichern und wiederherstellen (Einstellungen → Sicherung).</li>
+      <li><strong>Tastaturkürzel</strong> für Liste, Auswahl und Aktionen. <kbd>?</kbd> zeigt die Übersicht.</li>
+    </ul>
     <h3 id="de-news-2-7">Version 2.7</h3>
     <ul>
       <li>Nach einer Massenaktion kannst du ein <strong>Protokoll</strong> als JSON oder CSV speichern: welcher Chat geklappt hat, welcher nicht und warum, beim Verschieben mit Projekt vorher und Zielprojekt.</li>
@@ -242,7 +262,7 @@
   <!-- ============================== ENGLISH ============================== -->
   <article id="en" lang="en" class="doc-section">
     <h1>Handbook</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · version 2.7 · independent project, not an OpenAI product</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · version 2.8 · independent project, not an OpenAI product</p>
 
     <nav class="toc" aria-label="Contents">
       <ol>
@@ -287,31 +307,42 @@
 
     <h2 id="en-filter">3. Search, filter, sort</h2>
     <figure>
-      <img src="help/img/en/filters.webp" width="1112" height="341" loading="lazy" alt="Filter bar with period “Older than 90 days” and title “Untitled only”; below it two chats called “New chat”.">
+      <img src="help/img/en/filters.webp" width="1112" height="344" loading="lazy" alt="Filter bar with period “Older than 90 days”, date “Last updated” and title “Untitled only”; below it two chats called “New chat”.">
     </figure>
     <ul>
       <li><strong>Search</strong> looks at chat titles, not contents. The <kbd>/</kbd> key jumps to the search field.</li>
-      <li><strong>Last updated:</strong> last 7, 30 or 90 days, older than 30, 90 or 365 days, or a custom range. Chats without a date never match a date filter, so they cannot end up in a bulk action by accident.</li>
+      <li><strong>Period:</strong> last 7, 30 or 90 days, older than 30, 90 or 365 days, or a custom range. <strong>Date</strong> next to it (locked while “Any” is chosen) decides whether it refers to the <strong>last update</strong> (default) or the <strong>creation date</strong>. This also finds old chats you wrote in recently. Chats without that date never match a date filter, so they cannot end up in a bulk action by accident.</li>
       <li><strong>Projects:</strong> all chats, without project chats, only project chats, or a single ChatGPT project.</li>
       <li><strong>Title:</strong> “Untitled only” shows chats without a title or with ChatGPT’s default title “New chat”, often throwaway chats. “Hide untitled” hides them.</li>
-      <li><strong>Sort:</strong> recently updated, oldest first, title A–Z or Z–A. Your choice is remembered.</li>
+      <li><strong>Duplicate titles</strong> (under Title) shows only chats whose title occurs at least twice, ignoring case and spaces. Chats with the same title are listed together and carry a badge such as “2× same title”. Duplicates are counted within the other filters: with “Older than 90 days” you see duplicate titles among the old chats. Untitled chats do not count as duplicates; use “Untitled only” for those. The same title does not mean the same content: open the chats if in doubt before deleting one.</li>
+      <li><strong>Sort:</strong> recently updated, oldest first, by creation date (newest or oldest first), title A–Z or Z–A. Your choice is remembered. When sorting or filtering by creation date, the list shows the creation date.</li>
     </ul>
     <p>All filters can be combined. “Reset filters” clears them at once.</p>
     <h3>My filters</h3>
     <figure>
-      <img src="help/img/en/presets.webp" width="1112" height="335" loading="lazy" alt="Open “My filters” menu with the saved filter “Old and untitled” and a field to save the current filter.">
+      <img src="help/img/en/presets.webp" width="1112" height="263" loading="lazy" alt="Open “My filters” menu with the saved filter “Old and untitled” and a field to save the current filter.">
     </figure>
-    <p><strong>My filters</strong> saves the current combination of search, period, project, title and sort order under a name (up to 20). Clicking the name restores it; the same name replaces the old entry, the × deletes it. <strong>Applying a filter never selects chats</strong>, so a saved filter cannot trigger an action.</p>
+    <p><strong>My filters</strong> saves the current combination of search, period (with its date type), project, title and sort order under a name (up to 20). Clicking the name restores it; the same name replaces the old entry, the × deletes it. <strong>Applying a filter never selects chats</strong>, so a saved filter cannot trigger an action.</p>
 
     <h2 id="en-select">4. Selecting</h2>
     <figure>
-      <img src="help/img/en/selection.webp" width="1094" height="425" loading="lazy" alt="Five selected chats with the action bar above: Favorite, Archive, Move and Delete.">
+      <img src="help/img/en/selection.webp" width="1094" height="421" loading="lazy" alt="Five selected chats with the action bar above: Favorite, Archive, Move and Delete.">
     </figure>
     <ul>
       <li>Tick single chats, or use <strong>Select all</strong> for all chats currently shown.</li>
       <li><strong>Shift+click</strong> on a second checkbox selects every chat in between. Shift+click on a ticked box deselects the whole range.</li>
       <li>Only <strong>visible</strong> chats can be selected: if a filter hides a selected chat, it is deselected. Switching between Active, Archive and Favorites clears the selection.</li>
     </ul>
+    <h3 id="en-keys">Keyboard shortcuts</h3>
+    <p>You can work through the list without a mouse. The <kbd>?</kbd> key shows all shortcuts, as do the “Keyboard shortcuts” link at the bottom of the manager and Settings → Keyboard shortcuts.</p>
+    <ul>
+      <li><kbd>/</kbd> search · <kbd>↓</kbd>/<kbd>J</kbd> and <kbd>↑</kbd>/<kbd>K</kbd> next and previous chat · <kbd>Space</kbd> tick the checkbox</li>
+      <li><kbd>Ctrl</kbd>+<kbd>A</kbd> (Mac: <kbd>⌘</kbd>+<kbd>A</kbd>) select all chats shown · <kbd>Esc</kbd> clear the selection</li>
+      <li><kbd>F</kbd> favorite on/off for the focused chat, otherwise for the selection</li>
+      <li><kbd>E</kbd> archive (in the archive: restore) · <kbd>M</kbd> move · <kbd>Del</kbd> delete</li>
+      <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Active, Archive, Favorites</li>
+    </ul>
+    <p>Archive, move and delete open <strong>the same confirmation dialog</strong> as with the mouse; deleting still requires typing the confirmation word. Shortcuts do not work while you type in a field or while a dialog is open.</p>
 
     <h2 id="en-actions">5. Bulk actions</h2>
     <ul>
@@ -353,10 +384,10 @@
     </figure>
     <p>The export contains the selected chats, or all currently filtered chats if nothing is selected. The file is created locally and downloaded.</p>
     <ul>
-      <li><strong>JSON:</strong> ID, title, last-updated time, archived, favorite, project (yes/no), project ID and project name, and a link to the chat. If the project name is unavailable (project list not loaded), the field stays empty; the ID is still included.</li>
+      <li><strong>JSON:</strong> ID, title, creation time, last-updated time, archived, favorite, project (yes/no), project ID and project name, and a link to the chat. If the project name is unavailable (project list not loaded), the field stays empty; the ID is still included.</li>
       <li><strong>CSV:</strong> the same columns as a table, e.g. for Excel.</li>
     </ul>
-    <p>The export contains <strong>no chat contents</strong>; the extension does not fetch them. For a complete backup, use the data export in ChatGPT’s settings.</p>
+    <p>The export contains <strong>no chat contents</strong>; the extension does not fetch them. For a complete backup of your chats, use the data export in ChatGPT’s settings. (The backup in this extension’s settings only covers favorites, filters and settings.)</p>
 
     <h2 id="en-settings">8. Settings</h2>
     <figure class="narrow">
@@ -368,6 +399,8 @@
       <li><strong>Delete protection</strong> and <strong>archive protection</strong> for favorites (see above).</li>
       <li><strong>Pause between requests:</strong> 0.3 to 2 seconds. A longer pause helps when ChatGPT reports “too many requests”.</li>
       <li><strong>Local data:</strong> remove all favorites at once.</li>
+      <li id="en-backup"><strong>Backup:</strong> “Back up local data” saves your favorites (chat IDs only), saved filters and settings as a JSON file, for example before reinstalling or for a second computer. “Restore backup …” reads such a file and shows first what will be taken over. <strong>Restoring only adds</strong>: existing favorites and filters stay, filters with the same name are updated. Settings are only taken over if you tick them, and then replace the current ones. The file contains no chat titles or contents. A chat export cannot be read as a backup.</li>
+      <li><strong>Keyboard shortcuts:</strong> overview of all shortcuts (see <a href="#en-keys">Keyboard shortcuts</a>).</li>
       <li>Show the <strong>introduction</strong> again, and <strong>diagnostics</strong> (see <a href="#en-errors">Messages and solutions</a>).</li>
     </ul>
 
@@ -419,6 +452,13 @@
 
     <h2 id="en-news">12. What’s new</h2>
     <p>What changed for you in recent versions. Chrome installs updates automatically; after a larger update, the manager shows “new” next to the version number at the bottom once.</p>
+    <h3 id="en-news-2-8">Version 2.8</h3>
+    <ul>
+      <li>Find <strong>duplicate titles</strong>: new title filter, chats with the same title are listed together.</li>
+      <li><strong>Creation date:</strong> date filters can use the creation date, two new sort orders, creation time in the export.</li>
+      <li><strong>Backup:</strong> save and restore favorites, saved filters and settings as a file (Settings → Backup).</li>
+      <li><strong>Keyboard shortcuts</strong> for the list, selection and actions. <kbd>?</kbd> shows the overview.</li>
+    </ul>
     <h3 id="en-news-2-7">Version 2.7</h3>
     <ul>
       <li>After a bulk action you can save a <strong>log</strong> as JSON or CSV: which chats worked, which did not and why, and for moves the previous and the target project.</li>
