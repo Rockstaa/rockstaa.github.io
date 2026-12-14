@@ -19,7 +19,7 @@
 
   <article id="de" lang="de" class="doc-section">
     <h1>Datenschutzerklärung</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · Stand: <time datetime="2026-12-12">12.12.2026</time> · gilt für Version 2.x</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · Stand: <time datetime="2026-12-14">14.12.2026</time> · gilt für Version 2.x</p>
 
     <h2>1. Verantwortlicher und Kontakt</h2>
     <p>Verantwortlich: <strong>Dennis Werner</strong> (Publisher „DenDev“)<br>
@@ -48,6 +48,7 @@
           <tr><td><strong>Exportdateien</strong> (JSON/CSV: ID, Titel, Erstell- und Änderungszeitpunkt, Archiv-Status, Favorit, Projekt (ja/nein), Projekt-ID und -Name, Link)</td><td>Sicherung durch dich</td><td>wird lokal erzeugt und nur auf deinen Klick heruntergeladen</td><td>liegt danach in deiner Verantwortung</td></tr>
           <tr><td><strong>Sicherungsdatei</strong> (nur auf Wunsch, JSON: Favoriten-IDs mit Zeitpunkt der Markierung, gespeicherte Filter, Einstellungen; <strong>keine</strong> Chat-Titel oder -Inhalte)</td><td>Favoriten, Filter und Einstellungen sichern und z. B. nach einer Neuinstallation wiederherstellen</td><td>wird lokal erzeugt und nur auf deinen Klick heruntergeladen; beim Wiederherstellen wird nur die Datei gelesen, die du auswählst, und nur lokal verarbeitet</td><td>die Datei liegt in deiner Verantwortung; übernommene Daten wie oben bei Favoriten, Filtern und Einstellungen</td></tr>
           <tr><td><strong>Protokoll einer Massenaktion</strong> (nur auf Wunsch, JSON/CSV: je Chat ID, Titel, Aktion, Ergebnis, Fehlercode und HTTP-Status, Änderungszeitpunkt, Projekt vorher und Zielprojekt mit ID und Name, Link; Zeitpunkt von Start und Ende)</td><td>Nachprüfen einer Massenaktion</td><td>Arbeitsspeicher der Manager-Seite; als Datei nur auf deinen Klick</td><td>im Arbeitsspeicher bis zur nächsten Aktion oder bis der Manager-Tab geschlossen wird; die Datei liegt danach in deiner Verantwortung</td></tr>
+          <tr><td><strong>Verschiebeplan</strong> (nur auf Wunsch, CSV/JSON-Datei, die du auswählst: je Zeile Chat-ID, Zielprojekt als ID oder Name, optional Titel; weitere Spalten werden ignoriert)</td><td>viele Chats in einem Schritt jeweils in ein bestimmtes Projekt verschieben</td><td>die Datei wird nur lokal gelesen und mit der geladenen Chat- und Projektliste abgeglichen; im Arbeitsspeicher der Manager-Seite bleiben nur Chat-IDs mit Zielprojekt-ID und der Dateiname</td><td>bis du den Plan beendest, die Ansicht wechselst oder den Manager-Tab schließt; nichts davon wird gespeichert oder übertragen</td></tr>
         </tbody>
       </table>
     </div>
@@ -78,7 +79,7 @@
 
   <article id="en" lang="en" class="doc-section">
     <h1>Privacy Policy</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · Last updated: <time datetime="2026-12-12">2026-12-12</time> · applies to version 2.x</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · Last updated: <time datetime="2026-12-14">2026-12-14</time> · applies to version 2.x</p>
 
     <h2>1. Responsible person and contact</h2>
     <p>Responsible: <strong>Dennis Werner</strong> (publisher "DenDev")<br>
@@ -107,6 +108,7 @@
           <tr><td><strong>Export files</strong> (JSON/CSV: ID, title, creation and updated time, archive state, favorite, project (yes/no), project ID and name, link)</td><td>your own backup</td><td>generated locally, downloaded only on your click</td><td>your responsibility afterwards</td></tr>
           <tr><td><strong>Backup file</strong> (on request only, JSON: favorite chat IDs with the time marked, saved filters, settings; <strong>no</strong> chat titles or contents)</td><td>back up favorites, filters and settings and restore them, e.g. after reinstalling</td><td>generated locally, downloaded only on your click; restoring reads only the file you pick and processes it locally</td><td>the file is your responsibility; restored data as for favorites, filters and settings above</td></tr>
           <tr><td><strong>Bulk action log</strong> (on request only, JSON/CSV: per chat ID, title, action, result, error code and HTTP status, updated time, previous and target project with ID and name, link; start and end time)</td><td>checking a bulk action afterwards</td><td>memory of the manager page; as a file only on your click</td><td>in memory until the next action or until the manager tab is closed; the file is your responsibility afterwards</td></tr>
+          <tr><td><strong>Move plan</strong> (on request only, a CSV/JSON file you pick: per row chat ID, destination project as ID or name, optionally the title; other columns are ignored)</td><td>moving many chats in one step, each to a specific project</td><td>the file is only read locally and matched against the loaded chat and project lists; only chat IDs with destination project ID and the file name stay in the manager page's memory</td><td>until you end the plan, switch the view or close the manager tab; none of it is stored or transmitted</td></tr>
         </tbody>
       </table>
     </div>

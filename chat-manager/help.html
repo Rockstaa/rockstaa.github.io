@@ -10,7 +10,7 @@
 </head>
 <body>
 <main class="app doc handbook">
-  <!-- Handbook for version 2.8. Images: npm run handbook-images (real UI with demo data). -->
+  <!-- Handbook for version 2.9. Images: npm run handbook-images (real UI with demo data). -->
   <nav class="doc-lang" aria-label="Sprache / Language">
     <a href="./" class="doc-home">Chat Manager for ChatGPT</a>
     <a href="#de" lang="de" data-lang="de">Deutsch</a>
@@ -20,7 +20,7 @@
   <!-- ============================== DEUTSCH ============================== -->
   <article id="de" lang="de" class="doc-section">
     <h1>Handbuch</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · Version 2.8 · unabhängiges Projekt, kein Produkt von OpenAI</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · Version 2.9 · unabhängiges Projekt, kein Produkt von OpenAI</p>
 
     <nav class="toc" aria-label="Inhalt">
       <ol>
@@ -128,6 +128,30 @@
       <li><strong>Seitenleiste von ChatGPT:</strong> ChatGPT bemerkt Änderungen nicht, die außerhalb des Tabs gemacht werden. Gelöschte Chats stehen deshalb mit ihrem Titel weiter in der Seitenleiste, bis der ChatGPT-Tab neu geladen wird. Ein Klick darauf zeigt keinen Inhalt mehr, weil der Chat schon gelöscht ist. Nach jeder Aktion bietet das Ergebnisfeld dafür <strong>ChatGPT-Tab aktualisieren</strong> an. Der Button lädt alle offenen ChatGPT-Tabs neu; nicht abgeschickte Eingaben dort gehen dabei verloren. Automatisch lädt die Erweiterung nichts neu.</li>
     </ul>
 
+    <h3 id="de-moveplan">Verschiebeplan: viele Chats in verschiedene Projekte</h3>
+    <p>Mit einem Verschiebeplan legst du vorher in einer Tabelle fest, welcher Chat in welches Projekt kommt, und führst das dann in einem Schritt aus. Am einfachsten geht das mit dem eigenen Export:</p>
+    <ol>
+      <li>Chats als CSV (oder JSON) exportieren, z. B. alle aktiven und archivierten.</li>
+      <li>In Excel oder einem anderen Programm die Spalte <code>project_name</code> ändern: den Namen des Zielprojekts eintragen, für „kein Projekt“ <code>project_name</code> und <code>project_id</code> leeren. Zeilen, die bleiben sollen, kannst du unverändert lassen oder löschen. Excel darf mit Semikolon speichern.</li>
+      <li>Im Manager <strong>Export → Verschiebeplan importieren …</strong> und die Datei auswählen.</li>
+      <li>Die <strong>Vorschau</strong> zeigt für jede Zeile, was passieren würde, Probleme zuerst. Noch wird nichts geändert.</li>
+      <li>Danach zeigt der Manager in der Ansicht <strong>Verschiebeplan</strong> nur die Chats, die verschoben werden, alle ausgewählt und mit ihrem Ziel (→ Projekt). Abwählen, was bleiben soll, dann <strong>Verschieben</strong> und bestätigen.</li>
+    </ol>
+    <figure class="narrow">
+      <img src="help/img/de/moveplan-preview.webp" width="760" height="716" loading="lazy" alt="Vorschau eines Verschiebeplans: 10 Zeilen gelesen, 7 Chats werden verschoben, 1 Projekt nicht gefunden, 2 schon im Ziel; Tabelle mit Zeile, Chat, Ziel und Status.">
+    </figure>
+    <figure>
+      <img src="help/img/de/moveplan-view.webp" width="1096" height="406" loading="lazy" alt="Ansicht Verschiebeplan: grüne Leiste mit „Plan beenden“, darunter ausgewählte Chats mit Abzeichen wie „→ Lernen“ und „→ Reisen“.">
+    </figure>
+    <ul>
+      <li>Eigene Dateien gehen auch: Nötig sind eine Spalte <code>id</code> (Chat-ID) und als Ziel <code>project_name</code> oder <code>project_id</code>. Eine zusätzliche Spalte <code>target_project</code> (Name) oder <code>target_project_id</code> hat Vorrang vor den Projekt-Spalten des Exports.</li>
+      <li>Projektnamen werden ohne Rücksicht auf Groß-/Kleinschreibung verglichen. Gibt es einen Namen mehrfach, nimm die Projekt-ID.</li>
+      <li>Stehen in einer Zeile ID und Name verschiedener Projekte, gilt der Wert, den du geändert hast (der andere entspricht noch dem bisherigen Projekt). Lässt sich das nicht erkennen, wird die Zeile als „widersprüchlich“ übersprungen. Das gilt auch, wenn derselbe Chat zweimal mit verschiedenen Zielen vorkommt.</li>
+      <li><strong>Die Erweiterung legt keine Projekte an.</strong> Fehlt ein Projekt, lege es in ChatGPT an und importiere die Datei erneut; die Projektliste wird bei jedem Import neu geladen.</li>
+      <li>Es gelten dieselben Regeln wie beim normalen Verschieben: eine Anfrage nach der anderen, Abbrechen, Protokoll und Rückgängig (jeder Chat zurück in sein vorheriges Projekt). Chats, die schon am Ziel sind, verschwinden aus der Plan-Ansicht. <strong>Plan beenden</strong> oder ein Wechsel des Tabs verwirft den Plan.</li>
+      <li>Die Datei wird nur lokal gelesen; im Speicher bleiben nur Chat-IDs mit Zielprojekt, bis der Plan beendet ist.</li>
+    </ul>
+
     <h2 id="de-favorites">6. Favoriten und Schutz</h2>
     <ul>
       <li>Mit dem <strong>Stern</strong> markierst du einen Chat als lokalen Favoriten. Favoriten sind eine Funktion <strong>dieser Erweiterung</strong>, nicht von ChatGPT. Sie werden nur in diesem Browser gespeichert und nicht synchronisiert.</li>
@@ -138,13 +162,14 @@
 
     <h2 id="de-export">7. Export</h2>
     <figure class="narrow">
-      <img src="help/img/de/export.webp" width="302" height="270" loading="lazy" alt="Export-Menü mit „Metadaten als JSON“ und „Titelliste als CSV“.">
+      <img src="help/img/de/export.webp" width="302" height="404" loading="lazy" alt="Export-Menü mit „Metadaten als JSON“, „Titelliste als CSV“ und „Verschiebeplan importieren …“.">
     </figure>
     <p>Exportiert werden die ausgewählten Chats, ohne Auswahl alle gerade gefilterten. Die Datei wird lokal erzeugt und heruntergeladen.</p>
     <ul>
       <li><strong>JSON:</strong> ID, Titel, Erstellzeitpunkt, Zeitpunkt der letzten Änderung, archiviert, Favorit, Projekt (ja/nein), Projekt-ID und Projektname sowie Link zum Chat. Fehlt der Projektname (Projektliste nicht geladen), bleibt das Feld leer; die ID ist trotzdem enthalten.</li>
       <li><strong>CSV:</strong> dieselben Spalten als Tabelle, z. B. für Excel.</li>
     </ul>
+    <p>Ein bearbeiteter Export lässt sich als <a href="#de-moveplan">Verschiebeplan</a> wieder einlesen.</p>
     <p>Der Export enthält <strong>keine Chat-Inhalte</strong>, die Erweiterung ruft sie gar nicht ab. Für eine vollständige Sicherung deiner Chats nutze den Datenexport in den ChatGPT-Einstellungen. (Die Sicherung in den Einstellungen dieser Erweiterung sichert nur Favoriten, Filter und Einstellungen.)</p>
 
     <h2 id="de-settings">8. Einstellungen</h2>
@@ -210,6 +235,10 @@
 
     <h2 id="de-news">12. Neuigkeiten</h2>
     <p>Was sich in den letzten Versionen für dich geändert hat. Chrome installiert Updates automatisch; nach einem größeren Update steht unten im Manager neben der Versionsnummer einmal „neu“.</p>
+    <h3 id="de-news-2-9">Version 2.9</h3>
+    <ul>
+      <li><strong>Verschiebeplan:</strong> Lege in einer Tabelle fest, welcher Chat in welches Projekt kommt, zum Beispiel in einem bearbeiteten Export, und verschiebe alles in einem Durchgang. Vorher zeigt eine Vorschau jede Zeile; ausgeführt wird erst nach deiner Bestätigung (Export → Verschiebeplan importieren …, siehe <a href="#de-moveplan">Verschiebeplan</a>).</li>
+    </ul>
     <h3 id="de-news-2-8">Version 2.8</h3>
     <ul>
       <li><strong>Doppelte Titel</strong> finden: neuer Titelfilter, gleiche Titel stehen untereinander.</li>
@@ -262,7 +291,7 @@
   <!-- ============================== ENGLISH ============================== -->
   <article id="en" lang="en" class="doc-section">
     <h1>Handbook</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · version 2.8 · independent project, not an OpenAI product</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · version 2.9 · independent project, not an OpenAI product</p>
 
     <nav class="toc" aria-label="Contents">
       <ol>
@@ -370,6 +399,30 @@
       <li><strong>ChatGPT’s sidebar:</strong> ChatGPT does not notice changes made outside its tab. Deleted chats therefore keep their titles in the sidebar until the ChatGPT tab is reloaded. Clicking one shows no content, because the chat is already deleted. After every action the result offers <strong>Refresh ChatGPT tab</strong> for this. The button reloads all open ChatGPT tabs; anything typed there but not yet sent is lost. The extension never reloads anything automatically.</li>
     </ul>
 
+    <h3 id="en-moveplan">Move plan: many chats into different projects</h3>
+    <p>With a move plan you decide in a spreadsheet beforehand which chat goes into which project, and then carry it out in one step. The easiest way is the extension’s own export:</p>
+    <ol>
+      <li>Export chats as CSV (or JSON), for example all active and archived ones.</li>
+      <li>In Excel or another program, change the column <code>project_name</code>: enter the name of the destination project; for “no project” clear <code>project_name</code> and <code>project_id</code>. Rows that should stay can be left unchanged or deleted. Saving with semicolons is fine.</li>
+      <li>In the manager choose <strong>Export → Import move plan …</strong> and pick the file.</li>
+      <li>The <strong>preview</strong> shows for every row what would happen, problems first. Nothing is changed yet.</li>
+      <li>Then the <strong>move plan</strong> view shows only the chats to be moved, all selected and with their destination (→ project). Deselect what should stay, then <strong>Move</strong> and confirm.</li>
+    </ol>
+    <figure class="narrow">
+      <img src="help/img/en/moveplan-preview.webp" width="760" height="698" loading="lazy" alt="Move plan preview: 10 rows read, 7 chats will be moved, 1 project not found, 2 already in their destination; table with line, chat, destination and status.">
+    </figure>
+    <figure>
+      <img src="help/img/en/moveplan-view.webp" width="1096" height="406" loading="lazy" alt="Move plan view: green bar with “End plan”, below it selected chats with badges such as “→ Learning” and “→ Travel”.">
+    </figure>
+    <ul>
+      <li>Your own files work too: they need a column <code>id</code> (chat ID) and as destination <code>project_name</code> or <code>project_id</code>. An extra column <code>target_project</code> (name) or <code>target_project_id</code> takes precedence over the export’s project columns.</li>
+      <li>Project names are compared ignoring upper/lower case. If a name exists twice, use the project ID.</li>
+      <li>If a row has the ID of one project and the name of another, the value you changed wins (the other still matches the current project). If that cannot be told, the row is skipped as “contradictory”. The same applies if a chat appears twice with different destinations.</li>
+      <li><strong>The extension does not create projects.</strong> If a project is missing, create it in ChatGPT and import the file again; the project list is reloaded on every import.</li>
+      <li>The same rules as for a normal move apply: one request after another, stopping, log and undo (each chat back to its previous project). Chats that are already in their destination disappear from the plan view. <strong>End plan</strong> or switching the tab discards the plan.</li>
+      <li>The file is only read locally; only chat IDs with their destination project stay in memory until the plan ends.</li>
+    </ul>
+
     <h2 id="en-favorites">6. Favorites and protection</h2>
     <ul>
       <li>The <strong>star</strong> marks a chat as a local favorite. Favorites are a feature of <strong>this extension</strong>, not of ChatGPT. They are stored only in this browser and are not synced.</li>
@@ -380,13 +433,14 @@
 
     <h2 id="en-export">7. Export</h2>
     <figure class="narrow">
-      <img src="help/img/en/export.webp" width="302" height="252" loading="lazy" alt="Export menu with “Metadata as JSON” and “Title list as CSV”.">
+      <img src="help/img/en/export.webp" width="302" height="385" loading="lazy" alt="Export menu with “Metadata as JSON”, “Title list as CSV” and “Import move plan …”.">
     </figure>
     <p>The export contains the selected chats, or all currently filtered chats if nothing is selected. The file is created locally and downloaded.</p>
     <ul>
       <li><strong>JSON:</strong> ID, title, creation time, last-updated time, archived, favorite, project (yes/no), project ID and project name, and a link to the chat. If the project name is unavailable (project list not loaded), the field stays empty; the ID is still included.</li>
       <li><strong>CSV:</strong> the same columns as a table, e.g. for Excel.</li>
     </ul>
+    <p>An edited export can be imported again as a <a href="#en-moveplan">move plan</a>.</p>
     <p>The export contains <strong>no chat contents</strong>; the extension does not fetch them. For a complete backup of your chats, use the data export in ChatGPT’s settings. (The backup in this extension’s settings only covers favorites, filters and settings.)</p>
 
     <h2 id="en-settings">8. Settings</h2>
@@ -452,6 +506,10 @@
 
     <h2 id="en-news">12. What’s new</h2>
     <p>What changed for you in recent versions. Chrome installs updates automatically; after a larger update, the manager shows “new” next to the version number at the bottom once.</p>
+    <h3 id="en-news-2-9">Version 2.9</h3>
+    <ul>
+      <li><strong>Move plan:</strong> decide in a spreadsheet which chat goes into which project, for example in an edited export, and move everything in one go. A preview shows every row first; nothing runs before you confirm (Export → Import move plan …, see <a href="#en-moveplan">Move plan</a>).</li>
+    </ul>
     <h3 id="en-news-2-8">Version 2.8</h3>
     <ul>
       <li>Find <strong>duplicate titles</strong>: new title filter, chats with the same title are listed together.</li>

@@ -247,6 +247,10 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: var(--date-icon)
 .banner { display: flex; align-items: center; gap: 12px; padding: 11px 14px; margin-bottom: 12px; border-radius: var(--radius); background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--text); animation: fade .2s var(--ease); }
 .banner > .ic { color: var(--warn); }
 .banner-body { flex: 1; min-width: 0; font-size: 13.5px; }
+.banner-body strong { margin-right: 6px; }
+.plan-bar { background: var(--accent-soft); border-color: var(--accent-line); }
+.plan-bar > .ic { color: var(--accent); }
+.menu-sep { border: 0; border-top: 1px solid var(--line-soft); margin: 8px 6px; }
 
 /* Panel / list */
 .panel { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
@@ -357,6 +361,19 @@ label.inline { display: inline-flex; align-items: center; gap: 9px; cursor: poin
 #moveWrap { margin: 4px 0 12px; }
 #moveWrap .field, #moveTarget { width: 100%; }
 #diagDialog { width: min(600px, calc(100vw - 32px)); }
+#planDialog { width: min(760px, calc(100vw - 32px)); }
+.plan-targets { columns: 2 220px; }
+.plan-table-wrap { max-height: min(340px, 45vh); overflow: auto; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); margin: 4px 0 10px; }
+.plan-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.plan-table th { position: sticky; top: 0; background: var(--surface-3); text-align: left; font-weight: 650; padding: 6px 8px; color: var(--muted); }
+.plan-table td { padding: 6px 8px; border-top: 1px solid var(--line-soft); vertical-align: top; overflow-wrap: anywhere; }
+.plan-table td:first-child { color: var(--faint); font-variant-numeric: tabular-nums; }
+.plan-table td:last-child { overflow-wrap: normal; hyphens: auto; }
+.plan-table .sub { display: block; color: var(--faint); font-size: 11.5px; }
+.plan-table .st-problem { color: var(--warn); font-weight: 600; }
+.plan-table .st-move { color: var(--accent); font-weight: 600; }
+.plan-table .st-same { color: var(--faint); }
+.badge.plan-target { background: var(--accent-soft); color: var(--accent); }
 dialog p.small { font-size: 12.5px; }
 .restore-options { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 12px; }
 .restore-options label.inline { align-items: flex-start; }
