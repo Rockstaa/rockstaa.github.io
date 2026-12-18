@@ -10,7 +10,7 @@
 </head>
 <body>
 <main class="app doc handbook">
-  <!-- Handbook for version 2.9. Images: npm run handbook-images (real UI with demo data). -->
+  <!-- Handbook for version 2.10. Images: npm run handbook-images (real UI with demo data). -->
   <nav class="doc-lang" aria-label="Sprache / Language">
     <a href="./" class="doc-home">Chat Manager for ChatGPT</a>
     <a href="#de" lang="de" data-lang="de">Deutsch</a>
@@ -20,7 +20,7 @@
   <!-- ============================== DEUTSCH ============================== -->
   <article id="de" lang="de" class="doc-section">
     <h1>Handbuch</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · Version 2.9 · unabhängiges Projekt, kein Produkt von OpenAI</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · Version 2.10 · unabhängiges Projekt, kein Produkt von OpenAI</p>
 
     <nav class="toc" aria-label="Inhalt">
       <ol>
@@ -65,12 +65,14 @@
 
     <h2 id="de-filter">3. Suchen, filtern, sortieren</h2>
     <figure>
-      <img src="help/img/de/filters.webp" width="1112" height="344" loading="lazy" alt="Filterleiste mit Zeitraum „Älter als 90 Tage“, Datum „Zuletzt aktualisiert“ und Titel „Nur unbenannte“; darunter zwei Chats „New chat“.">
+      <img src="help/img/de/filters.webp" width="1112" height="418" loading="lazy" alt="Filterleiste mit Zeitraum „Älter als 90 Tage“, Datum „Zuletzt aktualisiert“ und Titel „Nur unbenannte“; darunter zwei Chats „New chat“.">
     </figure>
     <ul>
       <li><strong>Suche</strong> durchsucht die Chat-Titel, nicht die Inhalte. Die Taste <kbd>/</kbd> springt ins Suchfeld.</li>
-      <li><strong>Zeitraum:</strong> letzte 7, 30 oder 90 Tage, älter als 30, 90 oder 365 Tage oder ein eigener Zeitraum. Daneben legst du unter <strong>Datum</strong> fest (gesperrt, solange „Beliebig“ gewählt ist), ob er sich auf die <strong>letzte Aktualisierung</strong> (Standard) oder auf das <strong>Erstelldatum</strong> bezieht. So findest du auch alte Chats, in denen du zuletzt noch geschrieben hast. Chats ohne das jeweilige Datum fallen bei jedem Zeitfilter heraus, damit sie nicht versehentlich in einer Massenaktion landen.</li>
+      <li><strong>Zeitraum:</strong> letzte 7, 30 oder 90 Tage, älter als 30, 90 oder 365 Tage oder ein eigener Zeitraum. Unter <strong>Weitere Filter → Datum</strong> legst du fest (gesperrt, solange „Beliebig“ gewählt ist), ob er sich auf die <strong>letzte Aktualisierung</strong> (Standard) oder auf das <strong>Erstelldatum</strong> bezieht. So findest du auch alte Chats, in denen du zuletzt noch geschrieben hast. Chats ohne das jeweilige Datum fallen bei jedem Zeitfilter heraus, damit sie nicht versehentlich in einer Massenaktion landen.</li>
       <li><strong>Projekte:</strong> alle Chats, ohne Projekt-Chats, nur Projekt-Chats oder ein einzelnes ChatGPT-Projekt.</li>
+      <li><strong>Weitere Filter</strong> klappt die Felder Datum, Angeheftet und Titel auf. Sind welche davon aktiv, steht die Anzahl am Knopf, auch wenn der Bereich zugeklappt ist.</li>
+      <li><strong>Angeheftet:</strong> „Nur angeheftete“ zeigt Chats, die du in ChatGPT angeheftet hast, „Ohne angeheftete“ blendet sie aus, zum Beispiel vor dem Aufräumen. Sie tragen das Abzeichen „Angeheftet“. Anheften ist eine Funktion von ChatGPT und <strong>kein Löschschutz</strong>; dafür gibt es die <a href="#de-favorites">Favoriten</a> dieser Erweiterung.</li>
       <li><strong>Titel:</strong> „Nur unbenannte“ zeigt Chats ohne Titel oder mit ChatGPTs Standardtitel „New chat“ (so heißen neue Chats auch bei deutscher Oberfläche). Das sind oft Wegwerf-Chats. „Ohne unbenannte“ blendet sie aus.</li>
       <li><strong>Doppelte Titel</strong> (unter Titel) zeigt nur Chats, deren Titel mindestens zweimal vorkommt. Groß- und Kleinschreibung und Leerzeichen zählen nicht. Chats mit gleichem Titel stehen direkt untereinander und tragen ein Abzeichen wie „2× gleicher Titel“. Gezählt wird innerhalb der übrigen Filter: Mit „Älter als 90 Tage“ siehst du also doppelte Titel unter den alten Chats. Unbenannte Chats zählen nicht als doppelt, dafür gibt es „Nur unbenannte“. Gleicher Titel heißt nicht gleicher Inhalt: Öffne die Chats im Zweifel, bevor du einen löschst.</li>
       <li><strong>Sortierung:</strong> zuletzt aktualisiert, älteste zuerst, nach Erstelldatum (neueste oder älteste zuerst), Titel A–Z oder Z–A. Die Wahl wird gespeichert. Beim Sortieren oder Filtern nach Erstelldatum zeigt die Liste das Erstelldatum an.</li>
@@ -138,7 +140,7 @@
       <li>Danach zeigt der Manager in der Ansicht <strong>Verschiebeplan</strong> nur die Chats, die verschoben werden, alle ausgewählt und mit ihrem Ziel (→ Projekt). Abwählen, was bleiben soll, dann <strong>Verschieben</strong> und bestätigen.</li>
     </ol>
     <figure class="narrow">
-      <img src="help/img/de/moveplan-preview.webp" width="760" height="716" loading="lazy" alt="Vorschau eines Verschiebeplans: 10 Zeilen gelesen, 7 Chats werden verschoben, 1 Projekt nicht gefunden, 2 schon im Ziel; Tabelle mit Zeile, Chat, Ziel und Status.">
+      <img src="help/img/de/moveplan-preview.webp" width="760" height="740" loading="lazy" alt="Vorschau eines Verschiebeplans: 10 Zeilen gelesen, 7 Chats werden verschoben, 1 Projekt nicht gefunden, 2 schon im Ziel; Tabelle mit Zeile, Chat, Ziel und Status.">
     </figure>
     <figure>
       <img src="help/img/de/moveplan-view.webp" width="1096" height="406" loading="lazy" alt="Ansicht Verschiebeplan: grüne Leiste mit „Plan beenden“, darunter ausgewählte Chats mit Abzeichen wie „→ Lernen“ und „→ Reisen“.">
@@ -147,7 +149,7 @@
       <li>Eigene Dateien gehen auch: Nötig sind eine Spalte <code>id</code> (Chat-ID) und als Ziel <code>project_name</code> oder <code>project_id</code>. Eine zusätzliche Spalte <code>target_project</code> (Name) oder <code>target_project_id</code> hat Vorrang vor den Projekt-Spalten des Exports.</li>
       <li>Projektnamen werden ohne Rücksicht auf Groß-/Kleinschreibung verglichen. Gibt es einen Namen mehrfach, nimm die Projekt-ID.</li>
       <li>Stehen in einer Zeile ID und Name verschiedener Projekte, gilt der Wert, den du geändert hast (der andere entspricht noch dem bisherigen Projekt). Lässt sich das nicht erkennen, wird die Zeile als „widersprüchlich“ übersprungen. Das gilt auch, wenn derselbe Chat zweimal mit verschiedenen Zielen vorkommt.</li>
-      <li><strong>Die Erweiterung legt keine Projekte an.</strong> Fehlt ein Projekt, lege es in ChatGPT an und importiere die Datei erneut; die Projektliste wird bei jedem Import neu geladen.</li>
+      <li><strong>Die Erweiterung legt keine Projekte an.</strong> Fehlen Projekte, listet die Vorschau ihre Namen auf. Mit <strong>Namen kopieren</strong> übernimmst du sie, legst die Projekte in ChatGPT an und klickst in der Vorschau auf <strong>Projektliste neu laden</strong>. Die Datei musst du dafür nicht erneut importieren.</li>
       <li>Es gelten dieselben Regeln wie beim normalen Verschieben: eine Anfrage nach der anderen, Abbrechen, Protokoll und Rückgängig (jeder Chat zurück in sein vorheriges Projekt). Chats, die schon am Ziel sind, verschwinden aus der Plan-Ansicht. <strong>Plan beenden</strong> oder ein Wechsel des Tabs verwirft den Plan.</li>
       <li>Die Datei wird nur lokal gelesen; im Speicher bleiben nur Chat-IDs mit Zielprojekt, bis der Plan beendet ist.</li>
     </ul>
@@ -235,6 +237,13 @@
 
     <h2 id="de-news">12. Neuigkeiten</h2>
     <p>Was sich in den letzten Versionen für dich geändert hat. Chrome installiert Updates automatisch; nach einem größeren Update steht unten im Manager neben der Versionsnummer einmal „neu“.</p>
+    <h3 id="de-news-2-10">Version 2.10</h3>
+    <ul>
+      <li><strong>Angeheftete Chats:</strong> In ChatGPT angeheftete Chats tragen ein Abzeichen und lassen sich filtern, zum Beispiel „Ohne angeheftete“ vor dem Aufräumen. Vor dem Löschen schützt das Anheften nicht, dafür gibt es die <a href="#de-favorites">Favoriten</a>.</li>
+      <li><strong>Fehlende Projekte im Verschiebeplan:</strong> Die Vorschau listet Projekte auf, die es noch nicht gibt. Namen kopieren, Projekte in ChatGPT anlegen, Projektliste neu laden, ohne erneuten Import (siehe <a href="#de-moveplan">Verschiebeplan</a>).</li>
+      <li><strong>Übersichtlichere Filterleiste:</strong> Datum, Angeheftet und Titel findest du jetzt unter „Weitere Filter“. Der Knopf zeigt, wie viele davon aktiv sind.</li>
+      <li>In sehr schmalen Fenstern werden die Tabs nicht mehr abgeschnitten.</li>
+    </ul>
     <h3 id="de-news-2-9">Version 2.9</h3>
     <ul>
       <li><strong>Verschiebeplan:</strong> Lege in einer Tabelle fest, welcher Chat in welches Projekt kommt, zum Beispiel in einem bearbeiteten Export, und verschiebe alles in einem Durchgang. Vorher zeigt eine Vorschau jede Zeile; ausgeführt wird erst nach deiner Bestätigung (Export → Verschiebeplan importieren …, siehe <a href="#de-moveplan">Verschiebeplan</a>).</li>
@@ -291,7 +300,7 @@
   <!-- ============================== ENGLISH ============================== -->
   <article id="en" lang="en" class="doc-section">
     <h1>Handbook</h1>
-    <p class="doc-meta">Chat Manager for ChatGPT · version 2.9 · independent project, not an OpenAI product</p>
+    <p class="doc-meta">Chat Manager for ChatGPT · version 2.10 · independent project, not an OpenAI product</p>
 
     <nav class="toc" aria-label="Contents">
       <ol>
@@ -336,12 +345,14 @@
 
     <h2 id="en-filter">3. Search, filter, sort</h2>
     <figure>
-      <img src="help/img/en/filters.webp" width="1112" height="344" loading="lazy" alt="Filter bar with period “Older than 90 days”, date “Last updated” and title “Untitled only”; below it two chats called “New chat”.">
+      <img src="help/img/en/filters.webp" width="1112" height="418" loading="lazy" alt="Filter bar with period “Older than 90 days”, date “Last updated” and title “Untitled only”; below it two chats called “New chat”.">
     </figure>
     <ul>
       <li><strong>Search</strong> looks at chat titles, not contents. The <kbd>/</kbd> key jumps to the search field.</li>
-      <li><strong>Period:</strong> last 7, 30 or 90 days, older than 30, 90 or 365 days, or a custom range. <strong>Date</strong> next to it (locked while “Any” is chosen) decides whether it refers to the <strong>last update</strong> (default) or the <strong>creation date</strong>. This also finds old chats you wrote in recently. Chats without that date never match a date filter, so they cannot end up in a bulk action by accident.</li>
+      <li><strong>Period:</strong> last 7, 30 or 90 days, older than 30, 90 or 365 days, or a custom range. <strong>More filters → Date</strong> (locked while “Any” is chosen) decides whether it refers to the <strong>last update</strong> (default) or the <strong>creation date</strong>. This also finds old chats you wrote in recently. Chats without that date never match a date filter, so they cannot end up in a bulk action by accident.</li>
       <li><strong>Projects:</strong> all chats, without project chats, only project chats, or a single ChatGPT project.</li>
+      <li><strong>More filters</strong> opens the fields Date, Pinned and Title. If any of them is active, the button shows how many, even when the section is collapsed.</li>
+      <li><strong>Pinned:</strong> “Pinned only” shows chats you pinned in ChatGPT, “Without pinned” hides them, for example before cleaning up. They carry the badge “Pinned”. Pinning is a ChatGPT feature and <strong>does not protect from deletion</strong>; that is what this extension’s <a href="#en-favorites">favorites</a> are for.</li>
       <li><strong>Title:</strong> “Untitled only” shows chats without a title or with ChatGPT’s default title “New chat”, often throwaway chats. “Hide untitled” hides them.</li>
       <li><strong>Duplicate titles</strong> (under Title) shows only chats whose title occurs at least twice, ignoring case and spaces. Chats with the same title are listed together and carry a badge such as “2× same title”. Duplicates are counted within the other filters: with “Older than 90 days” you see duplicate titles among the old chats. Untitled chats do not count as duplicates; use “Untitled only” for those. The same title does not mean the same content: open the chats if in doubt before deleting one.</li>
       <li><strong>Sort:</strong> recently updated, oldest first, by creation date (newest or oldest first), title A–Z or Z–A. Your choice is remembered. When sorting or filtering by creation date, the list shows the creation date.</li>
@@ -409,7 +420,7 @@
       <li>Then the <strong>move plan</strong> view shows only the chats to be moved, all selected and with their destination (→ project). Deselect what should stay, then <strong>Move</strong> and confirm.</li>
     </ol>
     <figure class="narrow">
-      <img src="help/img/en/moveplan-preview.webp" width="760" height="698" loading="lazy" alt="Move plan preview: 10 rows read, 7 chats will be moved, 1 project not found, 2 already in their destination; table with line, chat, destination and status.">
+      <img src="help/img/en/moveplan-preview.webp" width="760" height="740" loading="lazy" alt="Move plan preview: 10 rows read, 7 chats will be moved, 1 project not found, 2 already in their destination; table with line, chat, destination and status.">
     </figure>
     <figure>
       <img src="help/img/en/moveplan-view.webp" width="1096" height="406" loading="lazy" alt="Move plan view: green bar with “End plan”, below it selected chats with badges such as “→ Learning” and “→ Travel”.">
@@ -418,7 +429,7 @@
       <li>Your own files work too: they need a column <code>id</code> (chat ID) and as destination <code>project_name</code> or <code>project_id</code>. An extra column <code>target_project</code> (name) or <code>target_project_id</code> takes precedence over the export’s project columns.</li>
       <li>Project names are compared ignoring upper/lower case. If a name exists twice, use the project ID.</li>
       <li>If a row has the ID of one project and the name of another, the value you changed wins (the other still matches the current project). If that cannot be told, the row is skipped as “contradictory”. The same applies if a chat appears twice with different destinations.</li>
-      <li><strong>The extension does not create projects.</strong> If a project is missing, create it in ChatGPT and import the file again; the project list is reloaded on every import.</li>
+      <li><strong>The extension does not create projects.</strong> If projects are missing, the preview lists their names. Use <strong>Copy names</strong>, create the projects in ChatGPT and click <strong>Reload project list</strong> in the preview. You do not have to import the file again.</li>
       <li>The same rules as for a normal move apply: one request after another, stopping, log and undo (each chat back to its previous project). Chats that are already in their destination disappear from the plan view. <strong>End plan</strong> or switching the tab discards the plan.</li>
       <li>The file is only read locally; only chat IDs with their destination project stay in memory until the plan ends.</li>
     </ul>
@@ -506,6 +517,13 @@
 
     <h2 id="en-news">12. What’s new</h2>
     <p>What changed for you in recent versions. Chrome installs updates automatically; after a larger update, the manager shows “new” next to the version number at the bottom once.</p>
+    <h3 id="en-news-2-10">Version 2.10</h3>
+    <ul>
+      <li><strong>Pinned chats:</strong> chats pinned in ChatGPT carry a badge and can be filtered, for example “Without pinned” before cleaning up. Pinning does not protect from deletion; that is what <a href="#en-favorites">favorites</a> are for.</li>
+      <li><strong>Missing projects in the move plan:</strong> the preview lists projects that do not exist yet. Copy the names, create the projects in ChatGPT and reload the project list, without another import (see <a href="#en-moveplan">Move plan</a>).</li>
+      <li><strong>Tidier filter bar:</strong> Date, Pinned and Title are now under “More filters”. The button shows how many of them are active.</li>
+      <li>Tabs are no longer cut off in very narrow windows.</li>
+    </ul>
     <h3 id="en-news-2-9">Version 2.9</h3>
     <ul>
       <li><strong>Move plan:</strong> decide in a spreadsheet which chat goes into which project, for example in an edited export, and move everything in one go. A preview shows every row first; nothing runs before you confirm (Export → Import move plan …, see <a href="#en-moveplan">Move plan</a>).</li>
