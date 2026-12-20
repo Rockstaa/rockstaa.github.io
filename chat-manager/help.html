@@ -146,7 +146,13 @@
       <img src="help/img/de/moveplan-view.webp" width="1096" height="406" loading="lazy" alt="Ansicht Verschiebeplan: grüne Leiste mit „Plan beenden“, darunter ausgewählte Chats mit Abzeichen wie „→ Lernen“ und „→ Reisen“.">
     </figure>
     <ul>
-      <li>Eigene Dateien gehen auch: Nötig sind eine Spalte <code>id</code> (Chat-ID) und als Ziel <code>project_name</code> oder <code>project_id</code>. Eine zusätzliche Spalte <code>target_project</code> (Name) oder <code>target_project_id</code> hat Vorrang vor den Projekt-Spalten des Exports.</li>
+      <li><strong>Welche Spalten braucht die Datei?</strong> Nur zwei sind Pflicht, alle anderen werden ignoriert:
+        <ul>
+          <li><code>id</code>: die Chat-ID (auch <code>chat_id</code> oder <code>conversation_id</code>).</li>
+          <li>das Ziel: <code>project_name</code> (Name) oder <code>project_id</code> (ID). Leer heißt „kein Projekt“.</li>
+          <li>Optional: <code>title</code>, damit die Vorschau lesbarer ist. Eine zusätzliche Spalte <code>target_project</code> (Name) oder <code>target_project_id</code> hat Vorrang vor <code>project_name</code>/<code>project_id</code>.</li>
+        </ul>
+        Minimalbeispiel: <code>id,project_name</code>. Als Trennzeichen gehen Komma, Semikolon und Tab; die Groß-/Kleinschreibung der Spaltennamen ist egal. Bei JSON gelten dieselben Feldnamen.</li>
       <li>Projektnamen werden ohne Rücksicht auf Groß-/Kleinschreibung verglichen. Gibt es einen Namen mehrfach, nimm die Projekt-ID.</li>
       <li>Stehen in einer Zeile ID und Name verschiedener Projekte, gilt der Wert, den du geändert hast (der andere entspricht noch dem bisherigen Projekt). Lässt sich das nicht erkennen, wird die Zeile als „widersprüchlich“ übersprungen. Das gilt auch, wenn derselbe Chat zweimal mit verschiedenen Zielen vorkommt.</li>
       <li><strong>Die Erweiterung legt keine Projekte an.</strong> Fehlen Projekte, listet die Vorschau ihre Namen auf. Mit <strong>Namen kopieren</strong> übernimmst du sie, legst die Projekte in ChatGPT an und klickst in der Vorschau auf <strong>Projektliste neu laden</strong>. Die Datei musst du dafür nicht erneut importieren.</li>
@@ -426,7 +432,13 @@
       <img src="help/img/en/moveplan-view.webp" width="1096" height="406" loading="lazy" alt="Move plan view: green bar with “End plan”, below it selected chats with badges such as “→ Learning” and “→ Travel”.">
     </figure>
     <ul>
-      <li>Your own files work too: they need a column <code>id</code> (chat ID) and as destination <code>project_name</code> or <code>project_id</code>. An extra column <code>target_project</code> (name) or <code>target_project_id</code> takes precedence over the export’s project columns.</li>
+      <li><strong>Which columns does the file need?</strong> Only two are required; all others are ignored:
+        <ul>
+          <li><code>id</code>: the chat ID (<code>chat_id</code> or <code>conversation_id</code> also work).</li>
+          <li>the destination: <code>project_name</code> (name) or <code>project_id</code> (ID). Empty means “no project”.</li>
+          <li>Optional: <code>title</code>, to make the preview easier to read. An extra column <code>target_project</code> (name) or <code>target_project_id</code> takes precedence over <code>project_name</code>/<code>project_id</code>.</li>
+        </ul>
+        Minimal example: <code>id,project_name</code>. Comma, semicolon and tab all work as separators; column names are not case-sensitive. JSON files use the same field names.</li>
       <li>Project names are compared ignoring upper/lower case. If a name exists twice, use the project ID.</li>
       <li>If a row has the ID of one project and the name of another, the value you changed wins (the other still matches the current project). If that cannot be told, the row is skipped as “contradictory”. The same applies if a chat appears twice with different destinations.</li>
       <li><strong>The extension does not create projects.</strong> If projects are missing, the preview lists their names. Use <strong>Copy names</strong>, create the projects in ChatGPT and click <strong>Reload project list</strong> in the preview. You do not have to import the file again.</li>
