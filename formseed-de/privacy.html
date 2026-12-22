@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Datenschutzerklärung / Privacy Policy – FormSeed DE</title>
+  <link rel="icon" href="icons/icon48.png">
+  <script src="src/theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app doc">
+  <!-- Content mirrors docs/PRIVACY_POLICY.md. Keep both in sync; scripts/check.mjs compares the dates. -->
+  <nav class="doc-lang" aria-label="Sprache / Language">
+    <a href="./" class="doc-home">FormSeed DE</a>
+    <a href="#de" lang="de" data-lang="de">Deutsch</a>
+    <a href="#en" lang="en" data-lang="en">English</a>
+  </nav>
+
+  <article id="de" lang="de" class="doc-section">
+    <h1>Datenschutzerklärung</h1>
+    <p class="doc-meta">FormSeed DE · Stand: <time datetime="2026-12-22">22.12.2026</time> · gilt ab Version 1.0.0</p>
+
+    <h2>1. Verantwortlicher und Kontakt</h2>
+    <p>Verantwortlich: <strong>Dennis Werner</strong> (Publisher „DenDev“). E-Mail: <a href="mailto:dendev.labs@gmail.com">dendev.labs@gmail.com</a></p>
+
+    <h2>2. Kurzfassung</h2>
+    <ul>
+      <li><strong>Kein Server, kein Tracking, keine Analyse, keine Werbung.</strong> Die Erweiterung sendet keine Daten an den Herausgeber oder an Dritte und stellt selbst keine Netzwerkanfragen.</li>
+      <li>Sie arbeitet <strong>nur nach deinem Klick oder Tastenkürzel</strong> und nur im gerade aktiven Tab. Beim Laden von Seiten läuft nichts.</li>
+      <li>Alles Gespeicherte liegt lokal in <code>chrome.storage.local</code> dieses Browsers.</li>
+    </ul>
+
+    <h2>3. Welche Daten verarbeitet werden</h2>
+    <ul>
+      <li><strong>Presets:</strong> Name, Domain mit Port und je Feld CSS-Selektor, Bezeichnung, Feldart und Wert oder Generator. Beim Klick auf „Aktuelles Formular speichern“ werden dafür die sichtbaren Formularfelder der Seite samt eingetragener Werte gelesen und gespeichert. Das können personenbezogene Daten sein, wenn du solche eingetragen hast.</li>
+      <li><strong>Passwortfelder:</strong> Ein eingetragenes Passwort wird beim Aufnehmen nicht gespeichert. Geprüft wird nur, ob das Feld leer ist. Trägst du im Editor selbst ein Passwort ein, wird es unverschlüsselt gespeichert.</li>
+      <li><strong>Zuletzt benutztes Preset</strong> je Domain, für das Tastenkürzel.</li>
+      <li><strong>Einstellungen:</strong> Sprache, Darstellung und ob Generatoren vorgeschlagen werden.</li>
+      <li><strong>Adresse des aktiven Tabs:</strong> wird nach deinem Klick gelesen, um die passenden Presets zu zeigen. Es entsteht kein Verlauf.</li>
+    </ul>
+
+    <h2>4. Was beim Füllen geschieht</h2>
+    <p>Die Werte werden in das Formular der Seite eingetragen. Ab dann kann die Seite sie lesen und verarbeiten, als hättest du sie getippt. Die Erweiterung sendet das Formular nicht ab. Manche Seiten speichern oder senden Eingaben aber von selbst.</p>
+
+    <h2>5. Export und Import</h2>
+    <p>Der Export erzeugt auf deinen Klick eine JSON-Datei mit allen Presets samt festen Werten. An wen du sie weitergibst, entscheidest du. Importiert wird nur eine Datei, die du auswählst.</p>
+
+    <h2>6. Berechtigungen</h2>
+    <ul>
+      <li><code>storage</code>: Presets und Einstellungen lokal speichern.</li>
+      <li><code>activeTab</code>: Zugriff nur auf den aktiven Tab und erst nach Klick oder Tastenkürzel.</li>
+      <li><code>scripting</code>: Formular in diesem Tab lesen und füllen.</li>
+    </ul>
+
+    <h2>7. Buy Me a Coffee</h2>
+    <p>Der Link öffnet erst bei einem Klick eine externe Seite. Vorher wird nichts von dort geladen. Auf der Seite gelten die Datenschutzregeln von Buy Me a Coffee.</p>
+
+    <h2>8. Speicherdauer und Löschen</h2>
+    <p>Presets kannst du auf der Seite „Presets und Einstellungen“ löschen. Beim Deinstallieren entfernt Chrome alle Daten der Erweiterung. Exportierte Dateien löschst du selbst.</p>
+  </article>
+
+  <article id="en" lang="en" class="doc-section">
+    <h1>Privacy Policy</h1>
+    <p class="doc-meta">FormSeed DE · Last updated: <time datetime="2026-12-22">2026-12-22</time> · applies from version 1.0.0</p>
+
+    <h2>1. Controller and contact</h2>
+    <p>Responsible: <strong>Dennis Werner</strong> (publisher “DenDev”). E-mail: <a href="mailto:dendev.labs@gmail.com">dendev.labs@gmail.com</a></p>
+
+    <h2>2. Summary</h2>
+    <ul>
+      <li><strong>No server, no tracking, no analytics, no ads.</strong> The extension sends no data to the publisher or third parties and makes no network requests of its own.</li>
+      <li>It works <strong>only after your click or keyboard shortcut</strong> and only in the currently active tab. Nothing runs when pages load.</li>
+      <li>Everything stored stays local in <code>chrome.storage.local</code> of this browser.</li>
+    </ul>
+
+    <h2>3. What data is processed</h2>
+    <ul>
+      <li><strong>Presets:</strong> name, domain with port and, for each field, the CSS selector, label, field type and value or generator. When you click “Save current form”, the visible form fields of the page including entered values are read and stored for this. They can be personal data if you entered such data.</li>
+      <li><strong>Password fields:</strong> an entered password is not saved when recording. The extension only checks whether the field is empty. If you enter a password in the editor yourself, it is stored unencrypted.</li>
+      <li><strong>Last used preset</strong> per domain, for the keyboard shortcut.</li>
+      <li><strong>Settings:</strong> language, appearance and whether generators are suggested.</li>
+      <li><strong>Address of the active tab:</strong> read after your click to show the matching presets. No history is kept.</li>
+    </ul>
+
+    <h2>4. What happens when filling</h2>
+    <p>The values are entered into the form of the page. From then on the page can read and process them as if you had typed them. The extension does not submit the form. Some pages save or send input on their own, though.</p>
+
+    <h2>5. Export and import</h2>
+    <p>On your click, the export creates a JSON file with all presets including fixed values. You decide who gets it. Only a file that you choose is imported.</p>
+
+    <h2>6. Permissions</h2>
+    <ul>
+      <li><code>storage</code>: store presets and settings locally.</li>
+      <li><code>activeTab</code>: access to the active tab only, and only after a click or shortcut.</li>
+      <li><code>scripting</code>: read and fill the form in that tab.</li>
+    </ul>
+
+    <h2>7. Buy Me a Coffee</h2>
+    <p>The link opens an external page only when clicked. Nothing is loaded from there before. On that page, the privacy rules of Buy Me a Coffee apply.</p>
+
+    <h2>8. Retention and deletion</h2>
+    <p>You can delete presets on the “Presets and settings” page. When you uninstall the extension, Chrome removes all its data. You delete exported files yourself.</p>
+  </article>
+</main>
+</body>
+</html>
