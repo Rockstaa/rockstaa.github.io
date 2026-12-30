@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Handbuch / Handbook – FormSeed DE</title>
+  <link rel="icon" href="icons/icon48.png">
+  <script src="src/theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app doc">
+  <!-- Both languages have the same sections (de-…, en-…); scripts/check.mjs compares them. -->
+  <nav class="doc-lang" aria-label="Sprache / Language">
+    <a href="./" class="doc-home">FormSeed DE</a>
+    <a href="#de" lang="de" data-lang="de">Deutsch</a>
+    <a href="#en" lang="en" data-lang="en">English</a>
+  </nav>
+
+  <article id="de" lang="de" class="doc-section">
+    <h1>Handbuch</h1>
+    <p class="doc-meta">FormSeed DE · Formulare mit deutschen Testdaten füllen</p>
+
+    <nav class="toc" aria-label="Inhalt">
+      <ol>
+        <li><a href="#de-start">Erste Schritte</a></li>
+        <li><a href="#de-shortcut">Tastenkürzel und Zeichen am Symbol</a></li>
+        <li><a href="#de-problems">Warum wurde ein Feld nicht gefüllt?</a></li>
+        <li><a href="#de-update">Formular geändert: Preset abgleichen</a></li>
+        <li><a href="#de-paths">Domain und Pfad</a></li>
+        <li><a href="#de-edit">Preset bearbeiten</a></li>
+        <li><a href="#de-generators">Generatoren und Edge Cases</a></li>
+        <li><a href="#de-transfer">Import und Export</a></li>
+        <li><a href="#de-limits">Grenzen</a></li>
+        <li><a href="#de-privacy">Datenschutz und Kontakt</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="de-start">1. Erste Schritte</h2>
+    <ol>
+      <li>Öffne die Seite mit dem Formular und klicke auf das Symbol der Erweiterung. Siehst du es nicht, hefte es über das Puzzle-Symbol von Chrome an.</li>
+      <li>Klicke auf <strong>Aktuelles Formular speichern</strong>. Damit entsteht ein <strong>Preset</strong>: eine gespeicherte Liste der Felder mit ihren Werten.</li>
+      <li>Klicke ab jetzt auf das Preset, um das Formular zu füllen, oder drücke <kbd>Alt+Shift+F</kbd>.</li>
+    </ol>
+    <p>Was du vor dem Speichern eingetragen hast, bleibt als fester Wert erhalten. Leere Felder bekommen einen passenden Generator, wenn <em>Leere Felder mit passenden Generatoren belegen</em> angehakt ist. Eingetragene Passwörter werden nie übernommen.</p>
+    <p>Die Erweiterung füllt nur aus. Absenden musst du das Formular selbst.</p>
+
+    <h2 id="de-shortcut">2. Tastenkürzel und Zeichen am Symbol</h2>
+    <p><kbd>Alt+Shift+F</kbd> füllt das Formular, ohne das Popup zu öffnen. Passen mehrere Presets, gewinnt das mit dem genauesten <a href="#de-paths">Pfad</a>, danach das zuletzt benutzte. Das Ergebnis erscheint kurz als Zeichen am Symbol:</p>
+    <div class="doc-table"><table>
+      <thead><tr><th>Zeichen</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td><strong>✓</strong></td><td>Alle Felder wurden gefüllt.</td></tr>
+        <tr><td><strong>!</strong></td><td>Mindestens ein Feld wurde nicht gefüllt. Halte die Maus über das Symbol: Der Tooltip nennt die Felder mit Grund (ab Version 1.4).</td></tr>
+        <tr><td><strong>–</strong></td><td>Für diese Seite gibt es kein passendes Preset.</td></tr>
+        <tr><td><strong>×</strong></td><td>Kein Zugriff auf die Seite. Lade sie neu und versuche es noch einmal.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ändern lässt sich das Tastenkürzel in den Einstellungen über <strong>Tastenkürzel ändern</strong>. Benutzt schon eine andere Erweiterung <kbd>Alt+Shift+F</kbd>, vergibt Chrome es nicht. Lege dann dort ein eigenes fest.</p>
+
+    <h2 id="de-problems">3. Warum wurde ein Feld nicht gefüllt?</h2>
+    <p>Das Popup und der Tooltip nennen zu jedem Feld den Grund:</p>
+    <div class="doc-table"><table>
+      <thead><tr><th>Meldung</th><th>Ursache</th><th>Was hilft</th></tr></thead>
+      <tbody>
+        <tr><td>nicht gefunden</td><td>Das Feld gibt es auf der Seite gerade nicht. Vielleicht wurde das Formular geändert, oder das Feld gehört zu einem anderen Schritt.</td><td>Preset <a href="#de-update">abgleichen</a>. Wird das Feld nicht mehr gebraucht, entferne es oder stelle es auf <em>Nicht ausfüllen</em>.</td></tr>
+        <tr><td>gesperrt</td><td>Das Feld ist deaktiviert oder schreibgeschützt.</td><td>Fülle zuerst das Feld aus, von dem es abhängt.</td></tr>
+        <tr><td>Option nicht vorhanden</td><td>Die Auswahlliste enthält den Wert nicht.</td><td>Einen anderen Wert eintragen oder den Generator <em>Zufälliger Eintrag</em> wählen.</td></tr>
+        <tr><td>Wert vom Feld nicht angenommen</td><td>Der Wert passt nicht zur Feldart, z. B. Buchstaben in einem Zahlenfeld.</td><td>Einen passenden Wert oder Generator wählen.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Felder, die erst durch ein anderes Feld erscheinen (etwa Bundesland nach Land), versucht die Erweiterung etwa eine Sekunde lang erneut.</p>
+
+    <h2 id="de-update">4. Formular geändert: Preset abgleichen</h2>
+    <p>Klicke im Popup auf den Pfeil-Knopf <strong>↻</strong> neben dem Preset. Du siehst zuerst eine Vorschau mit neuen, geänderten und nicht gefundenen Feldern. Gespeichert wird erst mit <strong>Übernehmen</strong>.</p>
+    <ul>
+      <li>Neue Felder kommen dazu.</li>
+      <li>Deine Werte, Bezeichnungen und Generatoren bleiben erhalten.</li>
+      <li>Nicht gefundene Felder werden im Editor nur markiert, nie gelöscht. Sie können zu einem anderen Schritt des Formulars gehören. Beim Füllen meldet die Erweiterung sie weiter als „nicht gefunden“.</li>
+    </ul>
+
+    <h2 id="de-paths">5. Domain und Pfad</h2>
+    <p>Ein Preset gilt für eine Domain mit Port. <code>localhost:4200</code> und <code>localhost:5000</code> sind also getrennt. Soll es nur für eine bestimmte Seite gelten, hake beim Speichern <em>Nur für die Seite …</em> an oder trage im Editor einen Pfad ein:</p>
+    <ul>
+      <li><code>/login</code> gilt nur für diese Seite.</li>
+      <li><code>/checkout/*</code> gilt für alles unter <code>/checkout</code>. Der Stern steht für beliebigen Text.</li>
+      <li><code>/#/login</code> geht auch, für Anwendungen mit Hash-Routen.</li>
+    </ul>
+    <p>Presets für andere Seiten derselben Domain findest du im Popup unter <em>Andere Seiten dieser Domain</em>.</p>
+
+    <h2 id="de-edit">6. Preset bearbeiten</h2>
+    <p>Der Stift im Popup öffnet das Preset im Editor, das Zahnrad zeigt alle Presets und die Einstellungen. Pro Feld wählst du:</p>
+    <ul>
+      <li><strong>Fester Wert:</strong> Es wird immer derselbe Wert eingetragen.</li>
+      <li><strong>Ein Generator:</strong> Der Wert entsteht beim Füllen, meist jedes Mal neu.</li>
+      <li><strong>Nicht ausfüllen:</strong> Das Feld wird übersprungen und nicht als Problem gemeldet.</li>
+    </ul>
+    <p>Der <strong>CSS-Selektor</strong> legt fest, welches Feld gemeint ist, z. B. <code>#email</code> oder <code>input[name="plz"]</code>. Beim Aufnehmen wird er automatisch gewählt.</p>
+
+    <h2 id="de-generators">7. Generatoren und Edge Cases</h2>
+    <p>Die Werte eines Durchgangs passen zusammen: Die PLZ gehört zum Ort, das Alter zum Geburtsdatum.</p>
+    <ul>
+      <li><strong>Person, Kontakt, Adresse, Beruf:</strong> Namen mit Umlauten und Doppelnamen, eindeutige E-Mail, Telefon, Anschrift, Firma und mehr.</li>
+      <li><strong>Bank:</strong> IBAN mit gültiger Prüfziffer, BIC, Kartendaten. Die Bankleitzahl der IBAN gibt es absichtlich nicht. Prüft ein Formular sie gegen ein Verzeichnis, trage eine eigene Test-IBAN als festen Wert ein.</li>
+      <li><strong>Auswahl:</strong> <em>Zufälliger Eintrag</em> wählt irgendeine Option einer Liste.</li>
+      <li><strong>Edge Cases:</strong> 300 Zeichen, nur Leerzeichen, Sonderzeichen und Emoji, HTML/Script, SQL-artiger Text oder leer. Damit prüfst du, ob dein Formular ungewöhnliche Eingaben verträgt.</li>
+    </ul>
+    <p>Benutze Edge Cases nur bei Anwendungen, die du testen darfst.</p>
+
+    <h2 id="de-transfer">8. Import und Export</h2>
+    <p><strong>Alle exportieren</strong> speichert deine Presets als JSON-Datei, zum Beispiel als Sicherung oder fürs Team. <strong>Importieren</strong> zeigt vorher, was sich ändert. Ein Import löscht nichts, überschreibt aber Presets mit gleicher Domain und gleichem Namen.</p>
+    <p>Die Datei enthält feste Werte im Klartext. Prüfe vor dem Teilen, ob echte Daten dabei sind.</p>
+
+    <h2 id="de-limits">9. Grenzen</h2>
+    <ul>
+      <li>Felder in eingebetteten Seiten (iframes) und im Shadow DOM werden nicht erkannt.</li>
+      <li>Versteckte und gesperrte Felder sowie Datei-Uploads werden nicht aufgenommen.</li>
+      <li>Nachgebaute Auswahllisten gehen meist, z. B. von Angular Material, MUI, Ant Design oder Vuetify. Listen, die ihre Einträge erst nach dem Tippen laden, gehen nicht.</li>
+      <li>Andere nachgebaute Felder wie Datumsauswahl oder Schalter und Rich-Text-Editoren gehen nicht.</li>
+      <li>Die erlaubte Länge eines Felds (<code>maxlength</code>) wird absichtlich nicht beachtet. So siehst du, ob die Anwendung zu lange Werte selbst abfängt.</li>
+      <li>Möglich sind bis zu 500 Presets mit je 300 Feldern.</li>
+    </ul>
+
+    <h2 id="de-privacy">10. Datenschutz und Kontakt</h2>
+    <p>Alles bleibt lokal in deinem Browser, ohne Server und ohne Tracking. Presets sind nicht verschlüsselt, speichere also keine echten Passwörter oder Personendaten. Mehr dazu in der <a href="privacy.html">Datenschutzerklärung</a>.</p>
+    <p>Fragen und Fehlermeldungen: <a href="mailto:dendev.labs@gmail.com">dendev.labs@gmail.com</a></p>
+  </article>
+
+  <article id="en" lang="en" class="doc-section">
+    <h1>Handbook</h1>
+    <p class="doc-meta">FormSeed DE · Fill forms with German test data</p>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#en-start">Getting started</a></li>
+        <li><a href="#en-shortcut">Keyboard shortcut and signs on the icon</a></li>
+        <li><a href="#en-problems">Why was a field not filled?</a></li>
+        <li><a href="#en-update">The form has changed: update a preset</a></li>
+        <li><a href="#en-paths">Domain and path</a></li>
+        <li><a href="#en-edit">Edit a preset</a></li>
+        <li><a href="#en-generators">Generators and edge cases</a></li>
+        <li><a href="#en-transfer">Import and export</a></li>
+        <li><a href="#en-limits">Limits</a></li>
+        <li><a href="#en-privacy">Privacy and contact</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="en-start">1. Getting started</h2>
+    <ol>
+      <li>Open the page with the form and click the extension icon. If you cannot see it, pin it using Chrome’s puzzle icon.</li>
+      <li>Click <strong>Save current form</strong>. This creates a <strong>preset</strong>: a saved list of the fields and their values.</li>
+      <li>From now on, click the preset to fill the form, or press <kbd>Alt+Shift+F</kbd>.</li>
+    </ol>
+    <p>Whatever you entered before saving is kept as a fixed value. Empty fields get a matching generator if <em>Use matching generators for empty fields</em> is checked. Passwords you typed are never recorded.</p>
+    <p>The extension only fills in the form. Submitting it is up to you.</p>
+
+    <h2 id="en-shortcut">2. Keyboard shortcut and signs on the icon</h2>
+    <p><kbd>Alt+Shift+F</kbd> fills the form without opening the popup. If several presets fit, the one with the most precise <a href="#en-paths">path</a> wins, then the last used one. The result appears briefly as a sign on the icon:</p>
+    <div class="doc-table"><table>
+      <thead><tr><th>Sign</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>✓</strong></td><td>All fields were filled.</td></tr>
+        <tr><td><strong>!</strong></td><td>At least one field was not filled. Hover over the icon: the tooltip names the fields and the reason (version 1.4 and later).</td></tr>
+        <tr><td><strong>–</strong></td><td>There is no matching preset for this page.</td></tr>
+        <tr><td><strong>×</strong></td><td>No access to the page. Reload it and try again.</td></tr>
+      </tbody>
+    </table></div>
+    <p>You can change the shortcut in the settings with <strong>Change shortcut</strong>. If another extension already uses <kbd>Alt+Shift+F</kbd>, Chrome does not assign it. Choose your own there.</p>
+
+    <h2 id="en-problems">3. Why was a field not filled?</h2>
+    <p>The popup and the tooltip give the reason for each field:</p>
+    <div class="doc-table"><table>
+      <thead><tr><th>Message</th><th>Cause</th><th>What helps</th></tr></thead>
+      <tbody>
+        <tr><td>not found</td><td>The field is not on the page right now. The form may have changed, or the field belongs to another step.</td><td><a href="#en-update">Update</a> the preset. If the field is no longer needed, remove it or set it to <em>Do not fill</em>.</td></tr>
+        <tr><td>disabled</td><td>The field is disabled or read-only.</td><td>First fill the field it depends on.</td></tr>
+        <tr><td>option not available</td><td>The list does not contain the value.</td><td>Enter another value or choose the generator <em>Random entry</em>.</td></tr>
+        <tr><td>value not accepted by the field</td><td>The value does not suit the type of field, e.g. letters in a number field.</td><td>Choose a suitable value or generator.</td></tr>
+      </tbody>
+    </table></div>
+    <p>If a field only appears because of another one (such as state after country), the extension keeps trying for about a second.</p>
+
+    <h2 id="en-update">4. The form has changed: update a preset</h2>
+    <p>In the popup, click the arrow button <strong>↻</strong> next to the preset. You first see a preview of new, changed and missing fields. Nothing is saved until you click <strong>Apply</strong>.</p>
+    <ul>
+      <li>New fields are added.</li>
+      <li>Your values, labels and generators are kept.</li>
+      <li>Fields that were not found are only marked in the editor, never deleted. They may belong to another step of the form. When filling, the extension still reports them as “not found”.</li>
+    </ul>
+
+    <h2 id="en-paths">5. Domain and path</h2>
+    <p>A preset belongs to a domain including its port, so <code>localhost:4200</code> and <code>localhost:5000</code> are separate. To use it for a certain page only, check <em>Only for the page …</em> when saving, or enter a path in the editor:</p>
+    <ul>
+      <li><code>/login</code> applies to this page only.</li>
+      <li><code>/checkout/*</code> applies to everything below <code>/checkout</code>. The asterisk stands for any text.</li>
+      <li><code>/#/login</code> works too, for applications with hash routes.</li>
+    </ul>
+    <p>Presets for other pages of the same domain are listed in the popup under <em>Other pages of this domain</em>.</p>
+
+    <h2 id="en-edit">6. Edit a preset</h2>
+    <p>The pencil in the popup opens the preset in the editor, the gear shows all presets and the settings. For each field you choose:</p>
+    <ul>
+      <li><strong>Fixed value:</strong> the same value is entered every time.</li>
+      <li><strong>A generator:</strong> the value is created when you fill the form, usually a new one each time.</li>
+      <li><strong>Do not fill:</strong> the field is skipped and not reported as a problem.</li>
+    </ul>
+    <p>The <strong>CSS selector</strong> determines which field is meant, e.g. <code>#email</code> or <code>input[name="zip"]</code>. It is chosen automatically when you save a form.</p>
+
+    <h2 id="en-generators">7. Generators and edge cases</h2>
+    <p>The values of one run belong together: the postal code matches the city, the age matches the date of birth.</p>
+    <ul>
+      <li><strong>Person, contact, address, work:</strong> names with umlauts and double names, unique e-mail, phone, address, company and more.</li>
+      <li><strong>Bank:</strong> IBAN with valid check digits, BIC, card data. The bank code in the IBAN deliberately does not exist. If a form checks it against a directory, enter your own test IBAN as a fixed value.</li>
+      <li><strong>Choice:</strong> <em>Random entry</em> picks any option from a list.</li>
+      <li><strong>Edge cases:</strong> 300 characters, only spaces, special characters and emoji, HTML/script, SQL-like text, or empty. Use them to check whether your form copes with unusual input.</li>
+    </ul>
+    <p>Only use edge cases on applications you are allowed to test.</p>
+
+    <h2 id="en-transfer">8. Import and export</h2>
+    <p><strong>Export all</strong> saves your presets as a JSON file, for example as a backup or for your team. <strong>Import</strong> shows what will change first. An import deletes nothing, but overwrites presets with the same domain and name.</p>
+    <p>The file contains fixed values in plain text. Check for real data before sharing it.</p>
+
+    <h2 id="en-limits">9. Limits</h2>
+    <ul>
+      <li>Fields in embedded pages (iframes) and in the shadow DOM are not recognised.</li>
+      <li>Hidden and disabled fields and file uploads are not recorded.</li>
+      <li>Custom dropdowns usually work, e.g. from Angular Material, MUI, Ant Design or Vuetify. Lists that only load their entries after typing do not.</li>
+      <li>Other custom fields such as date pickers or switches, and rich text editors, do not work.</li>
+      <li>The permitted length of a field (<code>maxlength</code>) is deliberately ignored. This shows whether the application itself catches values that are too long.</li>
+      <li>You can have up to 500 presets with 300 fields each.</li>
+    </ul>
+
+    <h2 id="en-privacy">10. Privacy and contact</h2>
+    <p>Everything stays local in your browser, with no server and no tracking. Presets are not encrypted, so do not save real passwords or personal data. See the <a href="privacy.html#en">privacy policy</a> for details.</p>
+    <p>Questions and bug reports: <a href="mailto:dendev.labs@gmail.com">dendev.labs@gmail.com</a></p>
+  </article>
+</main>
+</body>
+</html>
